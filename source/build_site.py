@@ -91,7 +91,7 @@ def rows(items, h):
     return '<ol class="record">' + ''.join(li) + '</ol>'
 t = t.replace('{{RECORD_FRONT}}', rows(R[:5], 'h3')).replace('{{RECORD_ALL}}', rows(R, 'h2'))
 UP = [dict(day='19–20', mon='January 2027', title='Tony Gill', blurb='Tony Gill is with us for two days. Times and rooms to follow.'),
-      dict(day='29', mon='January 2027', title='An evening with Cael Husband', blurb='A Friday evening with Cael. Time and room to follow.')]
+      dict(day='29', mon='January 2027', title='An evening with Cael Husband', blurb='A Friday evening with Cael, 17:30 to 19:00 in MacLaurin Building D109.')]
 up = '<ol class="record upcoming">' + ''.join(f'<li><div class="row"><span class="d"><b>{u["day"]}</b> {u["mon"]}</span><span><h3>{u["title"]}</h3><p>{u["blurb"]}</p></span><span></span></div></li>' for u in UP) + '</ol>'
 t = t.replace('{{UPCOMING}}', up)
 pages = []
