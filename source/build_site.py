@@ -15,6 +15,9 @@ for fam, st, sub, fn, ur in fonts:
     data = base64.b64encode(open(HERE + 'fonts/' + fn, 'rb').read()).decode()
     w = '100 900' if fam == 'Inter' else '400'
     ff.append(f"@font-face{{font-family:'{fam}';font-style:{st};font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{data}) format('woff2');unicode-range:{ur}}}")
+# Instrument Serif draws 1 like a lowercase l, so figures in serif text come from Inter Light
+inter = base64.b64encode(open(HERE + 'fonts/Inter-normal-latin.woff2', 'rb').read()).decode()
+ff.append(f"@font-face{{font-family:'Lyceum Figures';font-style:normal;font-weight:300;font-display:swap;src:url(data:font/woff2;base64,{inter}) format('woff2');unicode-range:U+0030-0039}}")
 t = t.replace('{{FONTS}}', '\n'.join(ff))
 
 crest = re.search(r' d="([^"]+)"', open(B + 'crest-ink.svg').read()).group(1)
@@ -101,7 +104,7 @@ for r in R:
         prog = '<section style="margin-top:56px"><h2>The programme</h2><ol class="prog">' + ''.join(items) + '</ol></section>'
     body = ''.join(f'<p>{p}</p>' for p in r['body'])
     pages.append(f'''<div data-page="{r["slug"]}" data-title="{r["title"]} | The Lyceum, University of Victoria" hidden>
- <section class="head"><div class="wrap"><p class="kicker"><a href="#record">The record</a></p><h1>{r["title"]}{sub_}</h1></div></section>
+ <section class="head v2"><div class="wrap"><p class="kicker"><a href="#record">The record</a></p><h1>{r["title"]}{sub_}</h1></div></section>
  <div class="wrap body cols">
   <article class="prose"><p class="big">{r["q"]}</p>{body}{prog}<p style="margin-top:32px"><a class="go" href="#record">Back to the record</a></p></article>
   <aside class="side"><div class="card ink"><dl class="facts">{facts}</dl>{after}</div></aside>
@@ -116,7 +119,21 @@ t = t.replace('{{CREST_DARK}}', 'crest-dark.svg').replace('{{CREST_LIGHT}}', 'cr
 search = ('The website of The Lyceum, a student-led forum of public inquiry at the University of Victoria in British Columbia. '
           'Readers move between pages on what the forum is, its Friday sittings, the record of past events, the convener, how to support, speak or join the letters, '
           'its events calendar and a sign-up form for the Nexus Summit. ' + NAMES[pal] + ', with a colonnade and a rising sun.')
-t = t.replace('{{SEARCH}}', search)
+if mode == 'preview':
+    headmeta = f'<meta name="claude:search" content="{search}">\n'
+else:
+    desc = 'A student-led forum of public inquiry at the University of Victoria, in the Socratic tradition. Fridays in term, and the record of what has been argued so far.'
+    headmeta = ('<link rel="canonical" href="https://lyceumforum.org/">\n'
+                '<meta property="og:type" content="website">\n<meta property="og:site_name" content="The Lyceum">\n'
+                '<meta property="og:title" content="The Lyceum">\n'
+                f'<meta property="og:description" content="{desc}">\n'
+                '<meta property="og:url" content="https://lyceumforum.org/">\n'
+                '<meta property="og:image" content="https://lyceumforum.org/og.png">\n'
+                '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+                '<meta property="og:image:alt" content="The crest of The Lyceum on deep olive green, with the words The Lyceum">\n'
+                '<meta name="twitter:card" content="summary_large_image">\n'
+                '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n')
+t = t.replace('{{HEADMETA}}', headmeta)
 t = t.replace('{{ROBOTS}}', '<meta name="robots" content="noindex">\n' if mode == 'preview' else '')
 if mode == 'preview':
     t = t.replace('<title>The Lyceum | A forum', '<title>The Lyceum website, redesign | A forum', 1)

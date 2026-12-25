@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>The Lyceum | A forum of public inquiry at the University of Victoria</title>
-<meta name="claude:search" content="{{SEARCH}}">
-<meta name="description" content="The Lyceum is a student-led, non-partisan forum of public inquiry at the University of Victoria. It meets on Fridays in term to argue about public policy, geopolitics, economics and defence.">
+{{HEADMETA}}<meta name="description" content="The Lyceum is a student-led, non-partisan forum of public inquiry at the University of Victoria. It meets on Fridays in term to argue about public policy, geopolitics, economics and defence.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{ROBOTS}}<meta name="theme-color" content="#1f3bd6">
 <link rel="icon" href="{{FAVICON}}">
@@ -15,7 +14,7 @@
 --bg:light-dark(#ffffff,#0c0e1d);--fg:light-dark(#0c0e1d,#f3f4fb);--band:light-dark(#eef1fe,#151938);
 --muted:light-dark(#4a5070,#b9bfdc);--rule:light-dark(#d6dbf3,#2b3160);--accent:light-dark(#c2360f,#ff7a50);
 --card:light-dark(#ffffff,#1b2045);--field:light-dark(#ffffff,#10132b);
---serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+--serif:"Lyceum Figures","Instrument Serif",Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 --gut:clamp(20px,4vw,56px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -43,13 +42,16 @@ p{margin:0 0 1em}
 .nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px}
 .nav a{display:inline-block;padding:10px 0;font-size:15px;font-weight:500;text-decoration:none;border-bottom:2px solid transparent}
 .nav a:hover,.nav a[aria-current]{border-bottom-color:var(--sun)}
+.nav a.hi{color:var(--sun)}
 .menu{display:none;background:none;color:#fff;border:1px solid #fff;font:600 15px var(--sans);min-height:44px;padding:0 16px;cursor:pointer}
-@media(max-width:980px){
+@media(max-width:1120px){
  .menu{display:block}
- .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--cobalt);border-top:1px solid #4a62e6;padding:8px var(--gut) 20px}
+ .nav{display:none;position:fixed;left:0;right:0;top:72px;bottom:0;overflow-y:auto;background:var(--night);border-top:1px solid #4a62e6;padding:12px var(--gut) 40px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
  .bar.open .nav{display:block}
- .nav ul{flex-direction:column;gap:0}
- .nav a{display:block;padding:12px 0;font-size:18px;border-bottom:1px solid #4a62e6}
+ .nav ul{flex-direction:column;gap:0;max-width:560px}
+ .nav a{display:block;padding:16px 0;font-family:var(--serif);font-size:30px;line-height:1.1;font-weight:400;border-bottom:1px solid #4a62e6}
+ .nav a:hover,.nav a[aria-current]{border-bottom-color:#4a62e6;color:var(--sun)}
+ body:has(.bar.open){overflow:hidden}
 }
 
 /* buttons */
@@ -64,6 +66,8 @@ p{margin:0 0 1em}
 /* page head band, signed with the rising sun */
 .head{position:relative;overflow:hidden;background:var(--cobalt);color:#fff;padding:clamp(56px,9vw,120px) 0 clamp(48px,7vw,96px)}
 .head::after{content:"";position:absolute;right:-6vw;bottom:-22vw;width:clamp(260px,40vw,560px);aspect-ratio:1;border-radius:50%;background:var(--sun)}
+.head.v2::after{right:6vw;top:-14vw;bottom:auto;width:clamp(170px,24vw,340px)}
+.head.v3::after{background:none;border:clamp(14px,1.8vw,26px) solid var(--sun);right:-10vw;bottom:-26vw}
 .head .wrap{position:relative;z-index:1}
 .head h1{font-size:clamp(48px,8vw,112px);line-height:1;max-width:14ch;margin:0 0 .3em}
 .head h1 span{display:block;font-style:italic;font-size:.42em;line-height:1.2;margin-top:.35em}
@@ -100,25 +104,32 @@ dl.facts dd{margin:2px 0 0}
 .hero{background:var(--cobalt);color:#fff;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:end;gap:clamp(24px,4vw,64px);padding-top:clamp(40px,6vw,80px)}
 .hero-copy{padding-bottom:clamp(48px,7vw,96px)}
-.hero-crest{width:clamp(84px,9vw,116px);color:#fff;margin-bottom:28px}
 .hero h1{font-size:clamp(64px,11vw,156px);line-height:.92;margin:0 0 .18em;letter-spacing:-.02em}
 .hero .lede{font-size:clamp(26px,3vw,38px);max-width:18ch;margin-bottom:12px}
 .hero .place{color:#dfe4ff;margin-bottom:32px}
-.hero-art{width:100%;height:auto;margin-bottom:-2px}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero-copy{padding-bottom:0}}
+.hero-art{width:calc(100% + var(--gut) + max(0px,(100vw - 1240px)/2));max-width:none;height:auto;margin-bottom:-2px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero-copy{padding-bottom:0}.hero-art{width:min(calc(100% + var(--gut)),460px);margin-left:auto;margin-right:calc(-1*var(--gut))}}
 
 /* front: bands */
-.band{padding-block:clamp(56px,8vw,112px)}
+.band{padding-block:clamp(48px,6.5vw,92px)}
 .band.tint{background:var(--band)}
 .band.ink{background:light-dark(#0c0e1d,#05060f);color:#fff}
 .band.cobalt{background:var(--cobalt);color:#fff}
 .band.sun{background:var(--sun);color:var(--night)}
 .split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
 @media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
-.bill .none{font-family:var(--serif);font-size:clamp(26px,3vw,36px);line-height:1.25;max-width:24ch}
+.bill .none{font-family:var(--serif);font-size:clamp(26px,3vw,36px);line-height:1.25;max-width:24ch;margin-bottom:.6em}
+.summit-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 64px;align-items:end}
+.summit-row h2{font-size:clamp(44px,6vw,84px);margin-bottom:.2em}
+.summit-row .lede{color:var(--night);max-width:36ch}
+.summit-row p:last-child{margin:0}
+@media(max-width:760px){.summit-row{grid-template-columns:minmax(0,1fr)}}
 .bill h3{font-family:var(--sans);font-size:17px;font-weight:600;margin:28px 0 12px}
 
 .why-lead{font-family:var(--serif);font-size:clamp(34px,4.6vw,60px);line-height:1.08;max-width:22ch;margin:0 0 .8em}
+.hearing{margin-top:clamp(0px,4vw,48px)}
+.hearing h2{font-size:clamp(28px,3vw,36px)}
+.hearing p{font-size:18px}
 .twocol{columns:2 300px;column-gap:48px}
 .twocol p{break-inside:avoid}
 
@@ -134,6 +145,9 @@ dl.facts dd{margin:2px 0 0}
 :root[data-theme=dark] .figure b{color:#8e9bff}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .figure b{color:#8e9bff}}
 .figure span{font-size:18px;color:var(--muted);max-width:16ch}
+.feature{align-items:end}
+.feature .figure{margin:0}
+.feature .prose{font-size:19px}
 
 /* the record */
 .record{list-style:none;margin:0;padding:0;border-top:2px solid var(--fg)}
@@ -141,14 +155,15 @@ dl.facts dd{margin:2px 0 0}
 .record a{display:grid;grid-template-columns:150px minmax(0,1fr) 32px;gap:24px;align-items:baseline;padding:24px 0;text-decoration:none}
 .record a:hover h2,.record a:hover h3{text-decoration:underline;text-decoration-thickness:2px}
 .record .d{display:flex;flex-direction:column;font-size:15px;color:var(--muted)}
-.record .d b{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;color:var(--fg)}
+.record .d{white-space:nowrap}
+.record .d b{display:block;font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;color:var(--fg);margin-bottom:6px}
 .record h2,.record h3{font-size:clamp(24px,2.6vw,32px);margin:0 0 6px}
 .record p{margin:0;color:var(--muted)}
 .record .arr{font-size:24px;color:var(--accent)}
 
 .split .record a{grid-template-columns:110px minmax(0,1fr) 24px;gap:18px}
 .split .record .d b{font-size:36px}
-@media(max-width:640px){.record a,.split .record a{grid-template-columns:minmax(0,1fr) 24px}.record .d{grid-column:1/-1;flex-direction:row;gap:8px;align-items:baseline}.record .d b{font-size:32px}}
+@media(max-width:640px){.record a,.split .record a{grid-template-columns:minmax(0,1fr) 24px}.record .d{grid-column:1/-1;flex-direction:row;gap:8px;align-items:baseline}.record .d b{display:inline;font-size:32px;margin:0 6px 0 0}}
 
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .duo>div{padding:clamp(48px,7vw,96px) var(--gut)}
@@ -233,7 +248,7 @@ dl.facts dd{margin:2px 0 0}
   <a class="brand" href="#front" translate="no"><svg aria-hidden="true"><use href="#mark"/></svg>The Lyceum</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main"><ul>
-   <li><a href="#why">Why a Lyceum</a></li><li><a href="#fridays">Fridays</a></li><li><a href="#calendar">Calendar</a></li><li><a href="#record">The record</a></li><li><a href="#convener">The convener</a></li><li><a href="#support">Support</a></li><li><a href="#letters">Letters</a></li>
+   <li><a href="#why">Why a Lyceum</a></li><li><a href="#fridays">Fridays</a></li><li><a href="#calendar">Calendar</a></li><li><a href="#record">The record</a></li><li><a href="#convener">The convener</a></li><li><a href="#support">Support</a></li><li><a href="#letters">Letters</a></li><li><a class="hi" href="#summit">Nexus Summit</a></li>
   </ul></nav>
  </div>
 </header>
@@ -245,7 +260,6 @@ dl.facts dd{margin:2px 0 0}
  <section class="hero">
   <div class="wrap">
    <div class="hero-copy">
-    <svg class="hero-crest" viewBox="0 0 1880 1900" role="img" aria-label="The crest of The Lyceum"><use href="#crest"/></svg>
     <h1 translate="no">The Lyceum</h1>
     <p class="lede">A forum of public inquiry in the Socratic tradition.</p>
     <p class="place">Victoria, British Columbia</p>
@@ -259,7 +273,11 @@ dl.facts dd{margin:2px 0 0}
   <div class="wrap split">
    <div>
     <h2>On the bill</h2>
-    <p class="none">The next conversation is being arranged. Dates go out in the letters first.</p>
+    <p class="kicker" style="color:var(--accent)">Fridays, in term</p>
+    <p class="none">17:00 to 18:30, MacLaurin Building D109, University of Victoria.</p>
+    <p>Around 25 students take one topic and work through it together. Some weeks there is a debate and the room votes. On others a guest comes to be questioned.</p>
+    <p>Any student, any faculty. It is free, and there is nothing to apply for. <a class="go" href="#fridays">What to expect</a></p>
+    <p class="note">The next conversation is being arranged. Dates go out in the letters first.</p>
     <h3>Subscribe to our events calendar</h3>
     {{SUBSCRIBE}}
     <p>New sittings then appear in your own calendar. <a class="go" href="#calendar">See the calendar</a></p>
@@ -273,11 +291,22 @@ dl.facts dd{margin:2px 0 0}
   </div>
  </section>
 
+ <section class="band sun">
+  <div class="wrap summit-row">
+   <div>
+    <p class="kicker" style="color:var(--night)">Spring 2027, University of Victoria</p>
+    <h2>The Nexus Summit</h2>
+    <p class="lede">Three days on trade between Canada and Africa. About 150 people will take part, four in five of them students from Canadian and African universities.</p>
+   </div>
+   <p><a class="btn dark" href="#summit">Tell us you are interested</a></p>
+  </div>
+ </section>
+
  <section class="band tint">
-  <div class="wrap">
+  <div class="wrap split">
+   <div>
    <p class="kicker" style="color:var(--accent)">Why a Lyceum</p>
    <p class="why-lead">Athens had a grove outside its walls where people went to argue. We borrowed the name, and the habit.</p>
-   <div class="split">
     <div class="prose">
      <p>Socrates spent his days at the Lyceum. Plato has him walking there at the start of one dialogue and heading back at the end of another. He went to ask questions, and he kept asking until an answer either held or gave way.</p>
      <p>Some sixty years after his death, Aristotle opened a school on the same ground. His students were called the Peripatetics, after the covered walks, or after his habit of teaching on foot.</p>
@@ -285,20 +314,13 @@ dl.facts dd{margin:2px 0 0}
      <p>Socrates is remembered for knowing that he did not know. We add one word to that: yet.</p>
      <p><a class="go" href="#why">How it began, and what the Latin means</a></p>
     </div>
+   </div>
     <div class="side">
-     <div class="card" style="background:var(--card)">
-      <h2>Fridays, in term</h2>
-      <p>Around 25 students take one topic and work through it together. Some weeks there is a debate and the room votes. On others a guest comes to be questioned.</p>
-      <p><b>17:00 to 18:30, MacLaurin Building D109, University of Victoria.</b></p>
-      <p>Any student, any faculty. It is free, and there is nothing to apply for.</p>
-      <p><a class="go" href="#fridays">What to expect</a></p>
-     </div>
-     <div class="card" style="background:var(--card)">
+     <div class="card hearing" style="background:var(--card)">
       <h2>Everyone gets a hearing</h2>
       <p>In its first year The Lyceum has heard from an admiral, a senator, former ambassadors, economists and a great many students. We talk to the mainstream and to the edges, because no single source has the answer. A conversation is not an endorsement.</p>
      </div>
     </div>
-   </div>
   </div>
  </section>
 
@@ -313,17 +335,20 @@ dl.facts dd{margin:2px 0 0}
  
 
  <section class="band">
-  <div class="wrap split">
-   <div>
-    <h2>What is a middle power to do?</h2>
-    <p class="figure"><b>135</b><span>people, one day, one question</span></p>
-    <p class="prose">On 2 October 2026 about 135 people spent a day on that question, at tables hosted by diplomats, public servants and academics. Students ran it.</p>
-    <p><a class="go" href="#record-2026-10-02-markets-missiles-and-middle-powers">Who came, and what was on the table</a></p>
+  <div class="wrap">
+   <div class="split feature">
+    <div>
+     <h2>What is a middle power to do?</h2>
+     <p class="figure"><b>135</b><span>people, one day, one question</span></p>
+    </div>
+    <div>
+     <p class="prose">On 2 October 2026 about 135 people spent a day on that question, at tables hosted by diplomats, public servants and academics. Students ran it.</p>
+     <p><a class="go" href="#record-2026-10-02-markets-missiles-and-middle-powers">Who came, and what was on the table</a></p>
+    </div>
    </div>
-   <div>
-    {{RECORD_FRONT}}
-    <p style="margin-top:20px"><a class="go" href="#record">The full record</a></p>
-   </div>
+   <p class="kicker" style="color:var(--accent);margin-top:clamp(40px,5vw,64px)">Recent sittings</p>
+   {{RECORD_FRONT}}
+   <p style="margin-top:20px"><a class="go" href="#record">The full record</a></p>
   </div>
  </section>
 
@@ -343,7 +368,7 @@ dl.facts dd{margin:2px 0 0}
 
 <!-- WHY -->
 <div data-page="why" data-title="Why a Lyceum | The Lyceum, University of Victoria" hidden>
- <section class="head"><div class="wrap"><h1>Why a Lyceum</h1><p class="lede">Athens had a grove outside its walls where people went to argue. We borrowed the name, and the habit.</p></div></section>
+ <section class="head v3"><div class="wrap"><h1>Why a Lyceum</h1><p class="lede">Athens had a grove outside its walls where people went to argue. We borrowed the name, and the habit.</p></div></section>
  <div class="wrap body cols">
   <article class="prose">
    <p class="big">Socrates spent his days at the Lyceum. Plato has him walking there at the start of one dialogue and heading back at the end of another. He went to ask questions, and he kept asking until an answer either held or gave way.</p>
@@ -390,7 +415,7 @@ dl.facts dd{margin:2px 0 0}
 
 <!-- CALENDAR -->
 <div data-page="calendar" data-title="Calendar | The Lyceum, University of Victoria" hidden>
- <section class="head"><div class="wrap"><h1>Calendar</h1><p class="lede">Subscribe once, and new sittings appear in your own calendar.</p></div></section>
+ <section class="head v3"><div class="wrap"><h1>Calendar</h1><p class="lede">Subscribe once, and new sittings appear in your own calendar.</p></div></section>
  <div class="wrap body cols">
   <div class="prose">
    <h2>Subscribe</h2>
@@ -414,7 +439,7 @@ dl.facts dd{margin:2px 0 0}
 
 <!-- RECORD -->
 <div data-page="record" data-title="The record | The Lyceum, University of Victoria" hidden>
- <section class="head"><div class="wrap"><h1>The record</h1><p class="lede">What has been argued so far, newest first.</p></div></section>
+ <section class="head v2"><div class="wrap"><h1>The record</h1><p class="lede">What has been argued so far, newest first.</p></div></section>
  <div class="wrap body">
   {{RECORD_ALL}}
   <p class="note" style="margin-top:20px">Titles are the ones people held on the day.</p>
@@ -425,7 +450,7 @@ dl.facts dd{margin:2px 0 0}
 
 <!-- CONVENER -->
 <div data-page="convener" data-title="The convener | The Lyceum, University of Victoria" hidden>
- <section class="head"><div class="wrap"><p class="kicker">Founder and Convener</p><h1>Gilbert Imoesi</h1></div></section>
+ <section class="head v3"><div class="wrap"><p class="kicker">Founder and Convener</p><h1>Gilbert Imoesi</h1></div></section>
  <div class="wrap body cols">
   <article class="prose">
    <p class="big">Gilbert Imoesi founded The Lyceum in 2026 and convenes it. Gilbert grew up in Nigeria and is in the final year of an honours BA in Economics and Political Science at the University of Victoria, with a thesis on leapfrogging in sub-Saharan Africa.</p>
@@ -441,7 +466,7 @@ dl.facts dd{margin:2px 0 0}
 
 <!-- SUPPORT -->
 <div data-page="support" data-title="Support | The Lyceum, University of Victoria" hidden>
- <section class="head"><div class="wrap"><h1>Support</h1><p class="lede">The Lyceum is free to attend because other people pay for the room.</p></div></section>
+ <section class="head v2"><div class="wrap"><h1>Support</h1><p class="lede">The Lyceum is free to attend because other people pay for the room.</p></div></section>
  <div class="wrap body">
   <div class="cols">
    <div class="prose">
@@ -480,7 +505,7 @@ dl.facts dd{margin:2px 0 0}
 
 <!-- SPEAK -->
 <div data-page="speak" data-title="Come and speak | The Lyceum, University of Victoria" hidden>
- <section class="head"><div class="wrap"><h1>Come and speak</h1><p class="lede">You bring twenty minutes and a point of view. Our students bring the questions.</p></div></section>
+ <section class="head v3"><div class="wrap"><h1>Come and speak</h1><p class="lede">You bring twenty minutes and a point of view. Our students bring the questions.</p></div></section>
  <div class="wrap body cols">
   <div class="prose">
    <p class="big">If you are visiting Victoria, our students would like to meet you. They prepare by reading about your country or field and its relationship with Canada, so the conversation can start at a serious level.</p>
@@ -497,7 +522,7 @@ dl.facts dd{margin:2px 0 0}
 
 <!-- CONTACT -->
 <div data-page="contact" data-title="Get involved | The Lyceum, University of Victoria" hidden>
- <section class="head"><div class="wrap"><h1>Get involved</h1><p class="lede"><a href="mailto:gilbert@lyceumforum.org">gilbert@lyceumforum.org</a></p><p style="margin-top:12px">Instagram: <a href="https://www.instagram.com/thelyceum.yds/">@thelyceum.yds</a></p></div></section>
+ <section class="head v2"><div class="wrap"><h1>Get involved</h1><p class="lede"><a href="mailto:gilbert@lyceumforum.org">gilbert@lyceumforum.org</a></p><p style="margin-top:12px">Instagram: <a href="https://www.instagram.com/thelyceum.yds/">@thelyceum.yds</a></p></div></section>
  <div class="wrap body cols">
   <div class="prose">
    <h2>Propose a question</h2><p>What should we be arguing about? Send us a topic, and tell us who should be in the room.</p>
@@ -530,7 +555,7 @@ dl.facts dd{margin:2px 0 0}
 
 <!-- PRIVACY -->
 <div data-page="privacy" data-title="Privacy | The Lyceum, University of Victoria" hidden>
- <section class="head"><div class="wrap"><h1>Privacy</h1><p class="lede">What we collect, why, and how to have it removed.</p></div></section>
+ <section class="head v2"><div class="wrap"><h1>Privacy</h1><p class="lede">What we collect, why, and how to have it removed.</p></div></section>
  <div class="wrap body"><div class="prose">
   <h2>This website</h2><p>The site sets no cookies and runs no analytics. It loads nothing from other companies, with one exception that you choose.</p>
   <h2>The calendar</h2><p>Our events calendar is kept with Google. If you press “Show the calendar here” on <a href="#calendar">the calendar page</a>, it loads from Google, which then receives your internet address and may set cookies of its own. Until you press it, nothing is loaded. If you subscribe, your calendar app fetches the events from Google. Subscribing does not sign you up for the letters.</p>
@@ -546,7 +571,7 @@ dl.facts dd{margin:2px 0 0}
 
 <!-- NOT FOUND -->
 <div data-page="not-found" data-title="Not found | The Lyceum, University of Victoria" hidden>
- <section class="head"><div class="wrap"><h1>I do not know where that page is. Yet.</h1><p class="lede" style="font-size:24px"><a href="#front">Back to the front page</a>, or try <a href="#record">the record</a>.</p></div></section>
+ <section class="head v3"><div class="wrap"><h1>I do not know where that page is. Yet.</h1><p class="lede" style="font-size:24px"><a href="#front">Back to the front page</a>, or try <a href="#record">the record</a>.</p></div></section>
 </div>
 
 </main>

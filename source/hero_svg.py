@@ -11,18 +11,17 @@ for i in range(8):
     cols.append((x, top, bot, w, s))
 out = []
 out.append('<svg class="hero-art" viewBox="0 0 640 560" role="img" aria-label="A covered colonnade, like the walks of the Athenian Lyceum, with the sun rising behind it">')
-out.append(f'<defs><clipPath id="floor"><polygon points="0,560 640,560 640,{vy + (640 - vx)*(bot0 - vy)/(x0 - vx) + 6:.1f} 0,{vy + (0 - vx)*(bot0 - vy)/(x0 - vx) + 6:.1f}"/></clipPath></defs>')
+hz = vy + 6               # the horizon, level across the whole picture
+out.append('<defs>'
+           f'<clipPath id="floor"><rect x="0" y="{hz}" width="640" height="{560-hz}"/></clipPath>'
+           '<linearGradient id="ground" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="var(--night)" stop-opacity="0"/>'
+           '<stop offset=".22" stop-color="var(--night)" stop-opacity="1"/></linearGradient></defs>')
 out.append('<circle cx="430" cy="300" r="190" fill="var(--sun)"/>')
-# floor follows the line through the column bases
-slope = (bot0 - vy)/(x0 - vx)
-yl = vy + (0 - vx)*slope + 6
-yr = vy + (640 - vx)*slope + 6
-out.append(f'<polygon points="0,560 640,560 640,{yr:.1f} 0,{yl:.1f}" fill="var(--night)"/>')
+out.append(f'<rect x="0" y="{hz}" width="640" height="{560-hz}" fill="url(#ground)"/>')
 # floor joints run to the vanishing point
 for k in range(-6, 9):
     bx = vx + k*120
-    out.append(f'<line clip-path="url(#floor)" x1="{vx}" y1="{vy+6}" x2="{bx}" y2="560" stroke="var(--cobalt)" stroke-width="1.4" opacity=".5"/>')
-out.append(f'<polygon points="0,{yl:.1f} 640,{yr:.1f} 640,{yr-0.1:.1f}" fill="none"/>')
+    out.append(f'<line clip-path="url(#floor)" x1="{vx}" y1="{hz}" x2="{bx}" y2="560" stroke="var(--cobalt)" stroke-width="1.4" opacity=".5"/>')
 # entablature
 a = cols[0]; b = cols[-1]
 th0, th1 = 34, 34*b[4]
