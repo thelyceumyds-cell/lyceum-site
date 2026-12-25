@@ -2,8 +2,8 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<title>The Lyceum | A forum of public inquiry at the University of Victoria</title>
-{{HEADMETA}}<meta name="description" content="The Lyceum is a student-led, non-partisan forum of public inquiry at the University of Victoria. It meets on Fridays in term to argue about public policy, geopolitics, economics and defence.">
+<title>The Lyceum | Free Friday evenings of argument in Victoria, BC</title>
+{{HEADMETA}}<meta name="description" content="The Lyceum is a free, non-partisan forum for young people in Victoria, BC, student or not. It meets on Fridays at the University of Victoria to argue about public policy, geopolitics, economics and defence.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{ROBOTS}}<meta name="theme-color" content="#1f3bd6">
 <link rel="icon" href="{{FAVICON}}">
@@ -43,6 +43,11 @@ p{margin:0 0 1em}
 .nav a{display:inline-block;padding:10px 0;font-size:15px;font-weight:500;text-decoration:none;border-bottom:2px solid transparent}
 .nav a:hover,.nav a[aria-current]{border-bottom-color:var(--sun)}
 .nav a.hi{color:var(--sun)}
+.nav a.join{background:var(--sun);color:var(--night);padding:8px 18px;border-radius:999px;border:0}
+.nav a.join:hover,.nav a.join[aria-current]{background:#fff;border:0}
+.motto-line{font-size:14px;letter-spacing:.04em;color:#c9d0b8;margin:0 0 18px}
+.motto-line span{font-style:italic}
+.tiers dt small{font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);margin-left:6px}
 .menu{display:none;background:none;color:#fff;border:1px solid #fff;font:600 15px var(--sans);min-height:44px;padding:0 16px;cursor:pointer}
 @media(max-width:1120px){
  .menu{display:block}
@@ -52,6 +57,7 @@ p{margin:0 0 1em}
  .nav a{display:block;padding:16px 0;font-family:var(--serif);font-size:30px;line-height:1.1;font-weight:400;border-bottom:1px solid #4a62e6}
  .nav a:hover,.nav a[aria-current]{border-bottom-color:#4a62e6;color:var(--sun)}
  body:has(.bar.open){overflow:hidden}
+ .nav a.join{background:none;color:var(--sun);padding:16px 0;border-radius:0;border-bottom:1px solid #4a62e6}
 }
 
 /* buttons */
@@ -106,11 +112,11 @@ dl.facts dd{margin:2px 0 0}
 .hero{background:var(--cobalt);color:#fff;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:end;gap:clamp(24px,4vw,64px);padding-top:clamp(40px,6vw,80px)}
 .hero-copy{padding-bottom:clamp(48px,7vw,96px)}
-.hero h1{font-size:clamp(64px,11vw,156px);line-height:.92;margin:0 0 .18em;letter-spacing:-.02em}
+.hero h1{font-size:clamp(56px,8.5vw,128px);line-height:.92;margin:0 0 .18em;letter-spacing:-.02em}
 .hero .lede{font-size:clamp(26px,3vw,38px);max-width:18ch;margin-bottom:12px}
-.hero .place{color:#dfe4ff;margin-bottom:32px}
+.hero .place{color:#dfe4ff;margin-bottom:32px;max-width:44ch}
 .hero-art{width:calc(100% + var(--gut) + max(0px,(100vw - 1240px)/2));max-width:none;height:auto;margin-bottom:-2px}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero-copy{padding-bottom:0}.hero-art{width:min(calc(100% + var(--gut)),460px);margin-left:auto;margin-right:calc(-1*var(--gut))}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero-copy{padding-bottom:0}.hero-art{width:min(calc(100% + var(--gut)),340px);margin-left:auto;margin-right:calc(-1*var(--gut))}}
 
 /* front: bands */
 .band{padding-block:clamp(48px,6.5vw,92px)}
@@ -251,7 +257,7 @@ dl.facts dd{margin:2px 0 0}
   <a class="brand" href="#front" translate="no"><svg aria-hidden="true"><use href="#mark"/></svg>The Lyceum</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main"><ul>
-   <li><a href="#why">Why a Lyceum</a></li><li><a href="#fridays">Fridays</a></li><li><a href="#record">Calendar and record</a></li><li><a href="#convener">The convener</a></li><li><a href="#support">Support</a></li><li><a href="#letters">Letters</a></li><li><a class="hi" href="#summit">Nexus Summit</a></li>
+   <li><a href="#fridays">Fridays</a></li><li><a href="#record">Calendar and record</a></li><li><a class="hi" href="#summit">Nexus Summit</a></li><li><a href="#support">Support</a></li><li><a href="#why">About</a></li><li><a class="join" href="#join">Join</a></li>
   </ul></nav>
  </div>
 </header>
@@ -259,14 +265,15 @@ dl.facts dd{margin:2px 0 0}
 <main id="content">
 
 <!-- FRONT -->
-<div data-page="front" data-title="The Lyceum | A forum of public inquiry at the University of Victoria">
+<div data-page="front" data-title="The Lyceum | Free Friday evenings of argument in Victoria, BC">
  <section class="hero">
   <div class="wrap">
    <div class="hero-copy">
+    <p class="motto-line"><span lang="la">Iuvenis, stultus, quaerens</span> · young, dumb, seeking</p>
     <h1 translate="no">The Lyceum</h1>
-    <p class="lede">A forum of public inquiry in the Socratic tradition.</p>
-    <p class="place">Victoria, British Columbia</p>
-    <p class="btns"><a class="btn" href="#fridays">What to expect</a><a class="btn line" href="#letters">Get the letters</a></p>
+    <p class="lede">Free Friday evenings of argument for young people in Victoria, student or not.</p>
+    <p class="place">First sitting of 2027: Friday 29 January, 17:30, MacLaurin Building D109, University of Victoria, with Cael Husband.</p>
+    <p class="btns"><a class="btn" href="#join">Join The Lyceum</a><a class="btn line" href="#calendar">See what’s on</a></p>
    </div>
    {{HERO}}
   </div>
@@ -277,10 +284,10 @@ dl.facts dd{margin:2px 0 0}
    <div>
     <h2>On the bill</h2>
     {{UPCOMING}}
-    <p class="kicker" style="color:var(--accent);margin-top:36px">Fridays, in term</p>
-    <p class="none">17:00 to 18:30, MacLaurin Building D109, University of Victoria.</p>
+    <p class="kicker" style="color:var(--accent);margin-top:36px">Fridays, from 29 January</p>
+    <p class="none">Usually 17:00 to 18:30, MacLaurin Building D109, University of Victoria. The first sitting, with Cael, runs 17:30 to 19:00.</p>
     <p>About 25 of us take one topic and dig into it together. Some weeks we debate and the room votes. Other weeks a guest drops by to be questioned.</p>
-    <p>Any student, any faculty, is welcome. It’s free, and there’s nothing to apply for. <a class="go" href="#fridays">What to expect</a></p>
+    <p>Anyone young and curious is welcome, student or not. It’s free, and there’s nothing to apply for. <a class="go" href="#fridays">What to expect</a></p>
     <p class="note">We’ll share times and rooms in the letters first.</p>
     <h3>Subscribe to our events calendar</h3>
     {{SUBSCRIBE}}
@@ -303,28 +310,6 @@ dl.facts dd{margin:2px 0 0}
     <p class="lede">Three days on trade between Canada and Africa, with about 150 people. Four in five will be students from Canadian and African universities.</p>
    </div>
    <p><a class="btn dark" href="#summit">Tell us you’re interested</a></p>
-  </div>
- </section>
-
- <section class="band tint">
-  <div class="wrap split">
-   <div>
-   <p class="kicker" style="color:var(--accent)">Why a Lyceum</p>
-   <p class="why-lead">Athens had a grove outside its walls where people went to argue. We borrowed the name, and the habit.</p>
-    <div class="prose">
-     <p>Socrates spent his days at the Lyceum. Plato has him walking there at the start of one dialogue and heading back at the end of another. He went to ask questions, and he kept asking until an answer either held or gave way.</p>
-     <p>Some sixty years after his death, Aristotle opened a school on the same ground. His students were called the Peripatetics, after the covered walks, or after his habit of teaching on foot.</p>
-     <p>That’s still how we work: bring a question, put it to people who disagree with you, and walk it until it holds. Then write down where you landed, and sign it.</p>
-     <p>Socrates is remembered for knowing that he did not know. We add one word to that: yet.</p>
-     <p><a class="go" href="#why">How it began, and what the Latin means</a></p>
-    </div>
-   </div>
-    <div class="side">
-     <div class="card hearing" style="background:var(--card)">
-      <h2>Everyone gets a hearing</h2>
-      <p>In our first year we’ve heard from an admiral, a senator, former ambassadors, economists and plenty of students. We listen to the mainstream and to the edges, because no one source has all the answers. Hosting someone isn’t endorsing them.</p>
-     </div>
-    </div>
   </div>
  </section>
 
@@ -353,6 +338,26 @@ dl.facts dd{margin:2px 0 0}
    <p class="kicker" style="color:var(--accent);margin-top:clamp(40px,5vw,64px)">Recent sittings</p>
    {{RECORD_FRONT}}
    <p style="margin-top:20px"><a class="go" href="#record">The full record</a></p>
+  </div>
+ </section>
+
+ <section class="band tint">
+  <div class="wrap split">
+   <div>
+   <p class="kicker" style="color:var(--accent)">Why a Lyceum</p>
+   <p class="why-lead">Athens had a grove outside its walls where people went to argue. We borrowed the name, and the habit.</p>
+    <div class="prose">
+     <p>That’s still how we work: bring a question, put it to people who disagree with you, and walk it until it holds. Then write down where you landed, and sign it.</p>
+     <p>Socrates is remembered for knowing that he did not know. We add one word to that: yet.</p>
+     <p><a class="go" href="#why">How it began, and what the Latin means</a></p>
+    </div>
+   </div>
+    <div class="side">
+     <div class="card hearing" style="background:var(--card)">
+      <h2>Everyone gets a hearing</h2>
+      <p>In our first year we’ve heard from Rear-Admiral David Patchell, Senator Rebecca Patterson, former ambassadors, economists and plenty of students. We listen to the mainstream and to the edges, because no one source has all the answers. Hosting someone isn’t endorsing them.</p>
+     </div>
+    </div>
   </div>
  </section>
 
@@ -390,6 +395,7 @@ dl.facts dd{margin:2px 0 0}
   <aside class="side">
    <div class="card"><h2 lang="la" class="lat">Iuvenis, stultus, quaerens</h2><p>The Latin around the crest means young, dumb, seeking. The first two are temporary. We mean to keep the third, to continually seek answers and never settle. To hunt knowledge voraciously.</p></div>
    <div class="card"><svg class="crest-big" viewBox="0 0 1880 1900" role="img" aria-label="The crest of The Lyceum"><use href="#crest"/></svg><p>There are things hidden in the crest. Find more than six and <a href="#contact">tell us</a>.</p></div>
+   <div class="card"><h2>The convener</h2><p>Gilbert Imoesi first convened The Lyceum in early 2026. <a class="go" href="#convener">More about Gilbert</a></p></div>
    <div class="card"><h2>Non-partisan</h2><p>The Lyceum doesn’t take political positions or endorse parties or candidates. Essays are signed, and they belong to the people who wrote them.</p></div>
   </aside>
  </div>
@@ -397,19 +403,19 @@ dl.facts dd{margin:2px 0 0}
 
 <!-- FRIDAYS -->
 <div data-page="fridays" data-title="Fridays | The Lyceum, University of Victoria" hidden>
- <section class="head"><div class="wrap"><h1>Fridays</h1><p class="lede">About 25 students, one topic, and as long as it takes to work it out.</p></div></section>
+ <section class="head"><div class="wrap"><h1>Fridays</h1><p class="lede">About 25 people, one topic, and as long as it takes to work it out.</p></div></section>
  <div class="wrap body cols">
   <div class="prose">
    <p class="big">We meet on Fridays in term, and the format changes from week to week. Sometimes we debate and the room votes on who argued better. Sometimes a guest joins us with a view we need to hear. And sometimes we take apart a reading, which we send out early so everyone can read it first.</p>
    <p>Come with an opinion, and leave with a better one. Bring a friend who disagrees with you.</p>
    <h2>If it’s your first time</h2>
-   <p>Any student, any faculty, is welcome. It’s free, and there’s nothing to apply for. You don’t need to be an expert or know anyone. Come a few minutes early and say hello to whoever’s moderating. You can argue or just listen, though most people end up doing both. If you’d like to be a member, <a href="#join">join here</a>.</p>
+   <p>Anyone young and curious is welcome, student or not. It’s free, and there’s nothing to apply for. You don’t need to be an expert or know anyone. Come a few minutes early and say hello to whoever’s moderating. You can argue or just listen, though most people end up doing both. If you’d like to be a member, <a href="#join">join here</a>.</p>
    <h2>Ground rules</h2>
    <ol class="rules"><li>Say your view in one sentence before you defend it.</li><li>Ask a question before you make an argument.</li><li>Tell us what evidence would change your mind.</li><li>Go after the idea and leave the person alone.</li><li>One person talks at a time.</li><li>Silly hills are allowed.</li></ol>
    <p>If something in a session bothered you, have a quiet word with the moderator afterwards.</p>
   </div>
   <aside class="side">
-   <div class="card ink"><h2>When and where</h2><p>Fridays in term, 17:00 to 18:30, MacLaurin Building D109, University of Victoria.</p><p>Each week’s topic goes out in the letters first.</p><p><a class="btn" href="#letters">Get the letters</a></p></div>
+   <div class="card ink"><h2>When and where</h2><p>Fridays in term, usually 17:00 to 18:30, MacLaurin Building D109, University of Victoria.</p><p>The first sitting of 2027 is Friday 29 January, 17:30 to 19:00, with Cael Husband.</p><p>Each week’s topic goes out in the letters first.</p><p><a class="btn" href="#letters">Get the letters</a></p></div>
    <div class="card"><h2>Subscribe to our calendar</h2>{{SUBSCRIBE}}<p><a class="go" href="#calendar">See the calendar</a></p></div>
    <div class="card"><h2>The Seekers</h2><p>A smaller group keeps things going between Fridays: they do the reading, write, and help run the room. If that sounds like you, <a href="#contact">write to us</a> and tell us the question you can’t stop thinking about.</p></div>
    <div class="card"><h2>Getting in</h2><p>If you need anything to take part, like step-free access or the reading in another format, just <a href="#contact">tell us</a> and we’ll do what we can.</p></div>
@@ -440,7 +446,7 @@ dl.facts dd{margin:2px 0 0}
    </div>
    </div>
   <aside class="side">
-   <div class="card ink"><h2>Fridays, in term</h2><p>17:00 to 18:30, MacLaurin Building D109, University of Victoria.</p><p><a class="go" href="#fridays">What to expect</a></p></div>
+   <div class="card ink"><h2>Fridays, from 29 January</h2><p>Usually 17:00 to 18:30, MacLaurin Building D109, University of Victoria.</p><p><a class="go" href="#fridays">What to expect</a></p></div>
   </aside>
   </section>
   <section id="past" style="margin-top:clamp(56px,7vw,96px)">
@@ -477,7 +483,7 @@ dl.facts dd{margin:2px 0 0}
   <div class="cols">
    <div class="prose">
     <h2>What it pays for</h2>
-    <p class="big">Rooms, food, recording and travel, so students can come for free. Supporters don’t choose our speakers, topics, questions or conclusions, though they do get good seats.</p>
+    <p class="big">Rooms, food, recording and travel, so everyone can come for free. Supporters don’t choose our speakers, topics, questions or conclusions, though they do get good seats.</p>
    </div>
    <aside class="side">
     <div class="card"><h2>With thanks</h2><p>The Lyceum’s 2026–27 programme is supported by the Faculty of Social Sciences and the Faculty of Humanities at the University of Victoria.</p></div>
@@ -486,10 +492,11 @@ dl.facts dd{margin:2px 0 0}
   </div>
   <h2 style="margin-top:56px">Ways to support a season</h2>
   <dl class="tiers">
-   <div><dt lang="la">Patronus</dt><dd>Funds one named panel or session. Four reserved seats at each larger event, and two invitations to private receptions.</dd></div>
-   <div><dt lang="la">Fautor</dt><dd>Funds one recorded panel. Your logo on the website, programmes and recordings, thanks from the stage at one event, and two reserved seats at each larger event.</dd></div>
-   <div><dt lang="la">Amicus</dt><dd>Funds one panel. Your logo on the website and programmes, seats at events, and thanks in the public annual summary.</dd></div>
+   <div><dt><span lang="la">Patronus</span> <small>patron</small></dt><dd>Funds one named panel or session. Four reserved seats at each larger event, and two invitations to private receptions.</dd></div>
+   <div><dt><span lang="la">Fautor</span> <small>backer</small></dt><dd>Funds one recorded panel. Your logo on the website, programmes and recordings, thanks from the stage at one event, and two reserved seats at each larger event.</dd></div>
+   <div><dt><span lang="la">Amicus</span> <small>friend</small></dt><dd>Funds one panel. Your logo on the website and programmes, seats at events, and thanks in the public annual summary.</dd></div>
   </dl>
+  <p><b>Who you reach:</b> about 25 people every Friday, about 135 at the October 2026 forum, and about 150 expected at the Nexus Summit.</p>
   <p>Every partner gets a short attendance report after each event. Media and in-kind partners are very welcome too.</p>
   <p><a class="btn" href="mailto:gilbert@lyceumforum.org?subject=Supporting%20The%20Lyceum">Ask for the outline</a></p>
   <p class="note">Or write to gilbert@lyceumforum.org.</p>
@@ -526,15 +533,28 @@ dl.facts dd{margin:2px 0 0}
  </div>
 </div>
 
+<!-- JOIN -->
+<div data-page="join" data-title="Join The Lyceum | The Lyceum, University of Victoria" hidden>
+ <section class="head"><div class="wrap"><h1>Join The Lyceum</h1><p class="lede">It’s free, it takes two minutes, and it’s open to young people, student or not.</p></div></section>
+ <div class="wrap body cols">
+  <div>
+   <div class="tally"><iframe data-tally-src="https://tally.so/embed/BEBqMA?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="1300" title="Join The Lyceum form"></iframe><p class="note">Form not showing? <a href="https://tally.so/r/BEBqMA">Open it on Tally</a>.</p></div>
+  </div>
+  <aside class="side">
+   <div class="card ink"><h2>When and where</h2><p>Fridays in term, usually 17:00 to 18:30, MacLaurin Building D109, University of Victoria.</p><p>The first sitting of 2027 is Friday 29 January, 17:30 to 19:00, with Cael Husband.</p><p><a class="go" href="#fridays">What to expect</a></p></div>
+   <div class="card"><h2>Rather just listen?</h2><p>You don’t have to join to come. Just turn up on a Friday.</p></div>
+  </aside>
+ </div>
+</div>
+
 <!-- CONTACT -->
 <div data-page="contact" data-title="Get involved | The Lyceum, University of Victoria" hidden>
  <section class="head v2"><div class="wrap"><h1>Get involved</h1><p class="lede"><a href="mailto:gilbert@lyceumforum.org">gilbert@lyceumforum.org</a></p><p style="margin-top:12px">Instagram: <a href="https://www.instagram.com/thelyceum.yds/">@thelyceum.yds</a></p></div></section>
  <div class="wrap body cols">
   <div class="prose">
-   <h2 id="join">Join The Lyceum</h2>
-   <div class="tally"><iframe data-tally-src="https://tally.so/embed/BEBqMA?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="1300" title="Join The Lyceum form"></iframe><p class="note">Form not showing? <a href="https://tally.so/r/BEBqMA">Open it on Tally</a>.</p></div>
+   <h2>Join The Lyceum</h2><p>Membership is free and takes two minutes. <a class="go" href="#join">Join here</a></p>
    <h2>Propose a question</h2><p>What should we be arguing about? Send us a topic, and tell us who should be in the room.</p>
-   <h2>Help run it</h2><p>Students run every part of The Lyceum: outreach, writing, moderating, photographs, and the day itself. No experience needed. Just tell us what you’d like to try.</p>
+   <h2>Help run it</h2><p>Young volunteers run every part of The Lyceum: outreach, writing, moderating, photographs, and the day itself. No experience needed. Just tell us what you’d like to try.</p>
    <h2>Come and speak</h2><p>Think you should be in the room as a guest? Tell us what you’d argue. There’s <a href="#speak">a page for speakers and delegations</a>.</p>
    <h2>Access</h2><p>If you need anything to take part, write to us and we’ll do what we can.</p>
   </div>
@@ -595,7 +615,7 @@ dl.facts dd{margin:2px 0 0}
     <p>Its campus club, The Lyceum - UVic, is ratified by the University of Victoria Students’ Society.</p>
     <p>We acknowledge and respect the <span translate="no">Lək̓ʷəŋən</span> (<span translate="no">Songhees</span> and <span translate="no">Xʷsepsəm/Esquimalt</span>) Peoples on whose territory the university stands, and the <span translate="no">Lək̓ʷəŋən</span> and <span translate="no">W̱SÁNEĆ</span> Peoples whose historical relationships with the land continue to this day.</p>
    </div>
-   <ul><li><a href="#summit">The Nexus Summit</a></li><li><a href="#speak">Come and speak</a></li><li><a href="#join">Join The Lyceum</a></li><li><a href="#contact">Get involved</a></li><li><a href="#privacy">Privacy</a></li><li><a href="https://www.instagram.com/thelyceum.yds/">Instagram</a></li><li><a href="mailto:gilbert@lyceumforum.org">gilbert@lyceumforum.org</a></li></ul>
+   <ul><li><a href="#summit">The Nexus Summit</a></li><li><a href="#speak">Come and speak</a></li><li><a href="#join">Join The Lyceum</a></li><li><a href="#letters">Letters</a></li><li><a href="#contact">Get involved</a></li><li><a href="#convener">The convener</a></li><li><a href="#privacy">Privacy</a></li><li><a href="https://www.instagram.com/thelyceum.yds/">Instagram</a></li><li><a href="mailto:gilbert@lyceumforum.org">gilbert@lyceumforum.org</a></li></ul>
   </div>
   <p class="motto"><span lang="la">Iuvenis, stultus, quaerens</span><span>I do not know. Yet.</span></p>
  </div>
