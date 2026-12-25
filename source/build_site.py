@@ -74,7 +74,7 @@ R = [
  dict(slug='record-2026-08-23-whose-canada', day='23–25', mon='August 2026', dt=None, title='Whose Canada?', sub='Inheriting a Defaulted Contract',
       blurb='A student panel at the Victoria Forum, and a delegation of about 40 UVic students.',
       q='What does one generation owe the next?',
-      body=['The Lyceum took part in the Victoria Forum with a delegation of about 40 UVic students, and moderated a student panel there on what one generation owes the next.','The dates given are those of the Forum, which is run by others.'],
+      body=['The Lyceum took part in the Victoria Forum with a delegation of about 40 UVic students, and moderated a student panel there on what one generation owes the next.','The Victoria Forum is run by others, and the dates are theirs.'],
       facts=[('Date','23 to 25 August 2026'),('Place','Victoria Forum')]),
  dict(slug='record-2026-07-27-africa-and-the-world', day='27', mon='July 2026', dt='2026-07-27', title='Africa and the World in the 21st Century',
       blurb='Ambassador Charles Ray on Africa’s population and its weight in the world.',
