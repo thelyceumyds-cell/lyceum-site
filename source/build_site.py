@@ -90,6 +90,10 @@ def rows(items, h):
         li.append(f'<li><a href="#{r["slug"]}"><span class="d">{d}</span><span><{h}>{r["title"]}</{h}><p>{r["blurb"]}</p></span><span class="arr" aria-hidden="true">→</span></a></li>')
     return '<ol class="record">' + ''.join(li) + '</ol>'
 t = t.replace('{{RECORD_FRONT}}', rows(R[:5], 'h3')).replace('{{RECORD_ALL}}', rows(R, 'h2'))
+UP = [dict(day='19–20', mon='January 2027', title='Tony Gill', blurb='Two days with Tony Gill. Time and room to come.'),
+      dict(day='29', mon='January 2027', title='An evening with Cael Husband', blurb='Friday 29 January. Time and room to come.')]
+up = '<ol class="record upcoming">' + ''.join(f'<li><div class="row"><span class="d"><b>{u["day"]}</b> {u["mon"]}</span><span><h3>{u["title"]}</h3><p>{u["blurb"]}</p></span><span></span></div></li>' for u in UP) + '</ol>'
+t = t.replace('{{UPCOMING}}', up)
 pages = []
 for r in R:
     sub_ = f'<span>{r["sub"]}</span>' if r.get('sub') else ''

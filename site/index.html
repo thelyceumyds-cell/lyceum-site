@@ -173,7 +173,7 @@ dl.facts dd{margin:2px 0 0}
 /* the record */
 .record{list-style:none;margin:0;padding:0;border-top:2px solid var(--fg)}
 .record li{border-bottom:1px solid var(--rule)}
-.record a{display:grid;grid-template-columns:150px minmax(0,1fr) 32px;gap:24px;align-items:baseline;padding:24px 0;text-decoration:none}
+.record .row,.record a{display:grid;grid-template-columns:150px minmax(0,1fr) 32px;gap:24px;align-items:baseline;padding:24px 0;text-decoration:none}
 .record a:hover h2,.record a:hover h3{text-decoration:underline;text-decoration-thickness:2px}
 .record .d{display:flex;flex-direction:column;font-size:15px;color:var(--muted)}
 .record .d{white-space:nowrap}
@@ -184,7 +184,7 @@ dl.facts dd{margin:2px 0 0}
 
 .split .record a{grid-template-columns:110px minmax(0,1fr) 24px;gap:18px}
 .split .record .d b{font-size:36px}
-@media(max-width:640px){.record a,.split .record a{grid-template-columns:minmax(0,1fr) 24px}.record .d{grid-column:1/-1;flex-direction:row;gap:8px;align-items:baseline}.record .d b{display:inline;font-size:32px;margin:0 6px 0 0}}
+@media(max-width:640px){.record .row,.record a,.split .record a{grid-template-columns:minmax(0,1fr) 24px}.record .d{grid-column:1/-1;flex-direction:row;gap:8px;align-items:baseline}.record .d b{display:inline;font-size:32px;margin:0 6px 0 0}}
 
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .duo>div{padding:clamp(48px,7vw,96px) var(--gut)}
@@ -269,7 +269,7 @@ dl.facts dd{margin:2px 0 0}
   <a class="brand" href="#front" translate="no"><svg aria-hidden="true"><use href="#mark"/></svg>The Lyceum</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main"><ul>
-   <li><a href="#why">Why a Lyceum</a></li><li><a href="#fridays">Fridays</a></li><li><a href="#calendar">Calendar</a></li><li><a href="#record">The record</a></li><li><a href="#convener">The convener</a></li><li><a href="#support">Support</a></li><li><a href="#letters">Letters</a></li><li><a class="hi" href="#summit">Nexus Summit</a></li>
+   <li><a href="#why">Why a Lyceum</a></li><li><a href="#fridays">Fridays</a></li><li><a href="#record">Calendar and record</a></li><li><a href="#convener">The convener</a></li><li><a href="#support">Support</a></li><li><a href="#letters">Letters</a></li><li><a class="hi" href="#summit">Nexus Summit</a></li>
   </ul></nav>
  </div>
 </header>
@@ -294,11 +294,12 @@ dl.facts dd{margin:2px 0 0}
   <div class="wrap split">
    <div>
     <h2>On the bill</h2>
-    <p class="kicker" style="color:var(--accent)">Fridays, in term</p>
+    <ol class="record upcoming"><li><div class="row"><span class="d"><b>19–20</b> January 2027</span><span><h3>Tony Gill</h3><p>Two days with Tony Gill. Time and room to come.</p></span><span></span></div></li><li><div class="row"><span class="d"><b>29</b> January 2027</span><span><h3>An evening with Cael Husband</h3><p>Friday 29 January. Time and room to come.</p></span><span></span></div></li></ol>
+    <p class="kicker" style="color:var(--accent);margin-top:36px">Fridays, in term</p>
     <p class="none">17:00 to 18:30, MacLaurin Building D109, University of Victoria.</p>
     <p>Around 25 students take one topic and work through it together. Some weeks there is a debate and the room votes. On others a guest comes to be questioned.</p>
     <p>Any student, any faculty. It is free, and there is nothing to apply for. <a class="go" href="#fridays">What to expect</a></p>
-    <p class="note">The next conversation is being arranged. Dates go out in the letters first.</p>
+    <p class="note">Times and rooms are being arranged. They go out in the letters first.</p>
     <h3>Subscribe to our events calendar</h3>
     <ul class="btns" aria-label="Subscribe to the events calendar"><li><a class="btn line" href="https://calendar.google.com/calendar/u/0?cid=MjI5YmEwZWQxYmYyNmIzNmJiZTI2M2M2NTljYWMwNWYzMTBhZGYzZGI4YWZiZmM0MGViZTU3MTMyYTM5YWExMUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t">Google Calendar</a></li><li><a class="btn line" href="webcal://calendar.google.com/calendar/ical/229ba0ed1bf26b36bbe263c659cac05f310adf3db8afbfc40ebe57132a39aa11%40group.calendar.google.com/public/basic.ics">iPhone or Mac</a></li><li><a class="btn line" href="https://outlook.office.com/calendar/0/addfromweb?url=https%3A%2F%2Fcalendar.google.com%2Fcalendar%2Fical%2F229ba0ed1bf26b36bbe263c659cac05f310adf3db8afbfc40ebe57132a39aa11%2540group.calendar.google.com%2Fpublic%2Fbasic.ics&amp;name=The%20Lyceum">Outlook</a></li></ul>
     <p>New sittings then appear in your own calendar. <a class="go" href="#calendar">See the calendar</a></p>
@@ -426,7 +427,7 @@ dl.facts dd{margin:2px 0 0}
    <p>If something about a session bothered you, tell the moderator afterwards, in private.</p>
   </div>
   <aside class="side">
-   <div class="card ink"><h2>When and where</h2><p>Fridays in term, 17:00 to 18:30, MacLaurin Building D109, University of Victoria.</p><p>The next conversation is being arranged. Dates go out in the letters first.</p><p><a class="btn" href="#letters">Get the letters</a></p></div>
+   <div class="card ink"><h2>When and where</h2><p>Fridays in term, 17:00 to 18:30, MacLaurin Building D109, University of Victoria.</p><p>Times and rooms are being arranged. They go out in the letters first.</p><p><a class="btn" href="#letters">Get the letters</a></p></div>
    <div class="card"><h2>Subscribe to our calendar</h2><ul class="btns" aria-label="Subscribe to the events calendar"><li><a class="btn line" href="https://calendar.google.com/calendar/u/0?cid=MjI5YmEwZWQxYmYyNmIzNmJiZTI2M2M2NTljYWMwNWYzMTBhZGYzZGI4YWZiZmM0MGViZTU3MTMyYTM5YWExMUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t">Google Calendar</a></li><li><a class="btn line" href="webcal://calendar.google.com/calendar/ical/229ba0ed1bf26b36bbe263c659cac05f310adf3db8afbfc40ebe57132a39aa11%40group.calendar.google.com/public/basic.ics">iPhone or Mac</a></li><li><a class="btn line" href="https://outlook.office.com/calendar/0/addfromweb?url=https%3A%2F%2Fcalendar.google.com%2Fcalendar%2Fical%2F229ba0ed1bf26b36bbe263c659cac05f310adf3db8afbfc40ebe57132a39aa11%2540group.calendar.google.com%2Fpublic%2Fbasic.ics&amp;name=The%20Lyceum">Outlook</a></li></ul><p><a class="go" href="#calendar">See the calendar</a></p></div>
    <div class="card"><h2>The Seekers</h2><p>A smaller circle carries the work between Fridays. They do the reading, write, and help run the room. If that sounds like you, <a href="#contact">write to us</a> and tell us the question you cannot leave alone.</p></div>
    <div class="card"><h2>Getting in</h2><p>If you need something to take part, such as step-free access or the reading in another format, <a href="#contact">tell us</a> and we will do what we can.</p></div>
@@ -434,11 +435,15 @@ dl.facts dd{margin:2px 0 0}
  </div>
 </div>
 
-<!-- CALENDAR -->
-<div data-page="calendar" data-title="Calendar | The Lyceum, University of Victoria" hidden>
- <section class="head v3"><div class="wrap"><h1>Calendar</h1><p class="lede">Subscribe once, and new sittings appear in your own calendar.</p></div></section>
- <div class="wrap body cols">
-  <div class="prose">
+<!-- RECORD -->
+<div data-page="record" data-title="Calendar and record | The Lyceum, University of Victoria" hidden>
+ <section class="head v2"><div class="wrap"><h1>Calendar and record</h1><p class="lede">What is coming up, and what has been argued so far. Nothing is settled yet.</p></div></section>
+ <div class="wrap body">
+  <section id="calendar" class="cols">
+   <div class="prose">
+   <h2>Coming up</h2>
+   <ol class="record upcoming"><li><div class="row"><span class="d"><b>19–20</b> January 2027</span><span><h3>Tony Gill</h3><p>Two days with Tony Gill. Time and room to come.</p></span><span></span></div></li><li><div class="row"><span class="d"><b>29</b> January 2027</span><span><h3>An evening with Cael Husband</h3><p>Friday 29 January. Time and room to come.</p></span><span></span></div></li></ol>
+   <p class="note" style="margin-top:16px">Times and rooms go out in the letters first.</p>
    <h2>Subscribe</h2>
    <ul class="btns" aria-label="Subscribe to the events calendar"><li><a class="btn line" href="https://calendar.google.com/calendar/u/0?cid=MjI5YmEwZWQxYmYyNmIzNmJiZTI2M2M2NTljYWMwNWYzMTBhZGYzZGI4YWZiZmM0MGViZTU3MTMyYTM5YWExMUBncm91cC5jYWxlbmRhci5nb29nbGUuY29t">Google Calendar</a></li><li><a class="btn line" href="webcal://calendar.google.com/calendar/ical/229ba0ed1bf26b36bbe263c659cac05f310adf3db8afbfc40ebe57132a39aa11%40group.calendar.google.com/public/basic.ics">iPhone or Mac</a></li><li><a class="btn line" href="https://outlook.office.com/calendar/0/addfromweb?url=https%3A%2F%2Fcalendar.google.com%2Fcalendar%2Fical%2F229ba0ed1bf26b36bbe263c659cac05f310adf3db8afbfc40ebe57132a39aa11%2540group.calendar.google.com%2Fpublic%2Fbasic.ics&amp;name=The%20Lyceum">Outlook</a></li></ul>
    <p>The Outlook button is for a university or work account. If yours is a personal one, use <a href="https://outlook.live.com/calendar/0/addfromweb?url=https%3A%2F%2Fcalendar.google.com%2Fcalendar%2Fical%2F229ba0ed1bf26b36bbe263c659cac05f310adf3db8afbfc40ebe57132a39aa11%2540group.calendar.google.com%2Fpublic%2Fbasic.ics&amp;name=The%20Lyceum">Outlook.com</a>.</p>
@@ -446,24 +451,22 @@ dl.facts dd{margin:2px 0 0}
    <label for="calendar-feed"><b>For any other calendar app, copy this address</b></label>
    <div class="feed"><input id="calendar-feed" type="text" value="https://calendar.google.com/calendar/ical/229ba0ed1bf26b36bbe263c659cac05f310adf3db8afbfc40ebe57132a39aa11%40group.calendar.google.com/public/basic.ics" readonly><button class="btn dark" type="button" id="calendar-copy" hidden>Copy</button></div>
    <p id="calendar-said" class="note" role="status">Look in the app for “add calendar from URL” or “subscribe”.</p>
-   <h2>What is on</h2>
+   <h2>See it month by month</h2>
    <div id="calendar-view" class="calendar-frame">
     <p class="btns"><button class="btn" type="button" id="calendar-load" hidden>Show the calendar here</button><a class="btn line" id="calendar-show" href="https://calendar.google.com/calendar/embed?src=229ba0ed1bf26b36bbe263c659cac05f310adf3db8afbfc40ebe57132a39aa11%40group.calendar.google.com&amp;ctz=America%2FVancouver">Open the calendar on Google</a></p>
     <p id="calendar-note" class="note" hidden>The calendar loads from Google, which may set cookies. See our <a href="#privacy">privacy note</a>.</p>
    </div>
-  </div>
+   </div>
   <aside class="side">
    <div class="card ink"><h2>Fridays, in term</h2><p>17:00 to 18:30, MacLaurin Building D109, University of Victoria.</p><p><a class="go" href="#fridays">What to expect</a></p></div>
   </aside>
- </div>
-</div>
-
-<!-- RECORD -->
-<div data-page="record" data-title="The record | The Lyceum, University of Victoria" hidden>
- <section class="head v2"><div class="wrap"><h1>The record</h1><p class="lede">What has been argued so far, newest first. Nothing is settled yet.</p></div></section>
- <div class="wrap body">
-  <ol class="record"><li><a href="#record-2026-12-07-what-nobody-tells-you"><span class="d"><time datetime="2026-12-07"><b>7</b> December 2026</time></span><span><h2>What Nobody Tells You</h2><p>A conversation with Lance Torgerson, founder of Noralta Lodge, on business, life and Canada.</p></span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="#record-2026-11-27-who-decides"><span class="d"><time datetime="2026-11-27"><b>27</b> November 2026</time></span><span><h2>Who Decides, and What Is It All For?</h2><p>Dr Christopher Ragan on growth, trade, wealth and who gets the last word.</p></span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="#record-2026-10-02-markets-missiles-and-middle-powers"><span class="d"><time datetime="2026-10-02"><b>2</b> October 2026</time></span><span><h2>Markets, Missiles and Middle Powers</h2><p>A day on trade, defence and Canada’s place in the world, with an admiral, a senator and about 135 people.</p></span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="#record-2026-10-01-extinction-level-threats"><span class="d"><time datetime="2026-10-01"><b>1</b> October 2026</time></span><span><h2>Extinction Level Threats in Our Time</h2><p>A talk and questions with Dan Ciuriak.</p></span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="#record-2026-08-23-whose-canada"><span class="d"><b>23–25</b> August 2026</span><span><h2>Whose Canada?</h2><p>A student panel at the Victoria Forum, and a delegation of about 40 UVic students.</p></span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="#record-2026-07-27-africa-and-the-world"><span class="d"><time datetime="2026-07-27"><b>27</b> July 2026</time></span><span><h2>Africa and the World in the 21st Century</h2><p>Ambassador Charles Ray on Africa’s population and its weight in the world.</p></span><span class="arr" aria-hidden="true">→</span></a></li></ol>
-  <p class="note" style="margin-top:20px">Titles are the ones people held on the day.</p>
+  </section>
+  <section id="past" style="margin-top:clamp(56px,7vw,96px)">
+   <h2>The record</h2>
+   <p class="note">Newest first.</p>
+   <ol class="record"><li><a href="#record-2026-12-07-what-nobody-tells-you"><span class="d"><time datetime="2026-12-07"><b>7</b> December 2026</time></span><span><h2>What Nobody Tells You</h2><p>A conversation with Lance Torgerson, founder of Noralta Lodge, on business, life and Canada.</p></span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="#record-2026-11-27-who-decides"><span class="d"><time datetime="2026-11-27"><b>27</b> November 2026</time></span><span><h2>Who Decides, and What Is It All For?</h2><p>Dr Christopher Ragan on growth, trade, wealth and who gets the last word.</p></span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="#record-2026-10-02-markets-missiles-and-middle-powers"><span class="d"><time datetime="2026-10-02"><b>2</b> October 2026</time></span><span><h2>Markets, Missiles and Middle Powers</h2><p>A day on trade, defence and Canada’s place in the world, with an admiral, a senator and about 135 people.</p></span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="#record-2026-10-01-extinction-level-threats"><span class="d"><time datetime="2026-10-01"><b>1</b> October 2026</time></span><span><h2>Extinction Level Threats in Our Time</h2><p>A talk and questions with Dan Ciuriak.</p></span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="#record-2026-08-23-whose-canada"><span class="d"><b>23–25</b> August 2026</span><span><h2>Whose Canada?</h2><p>A student panel at the Victoria Forum, and a delegation of about 40 UVic students.</p></span><span class="arr" aria-hidden="true">→</span></a></li><li><a href="#record-2026-07-27-africa-and-the-world"><span class="d"><time datetime="2026-07-27"><b>27</b> July 2026</time></span><span><h2>Africa and the World in the 21st Century</h2><p>Ambassador Charles Ray on Africa’s population and its weight in the world.</p></span><span class="arr" aria-hidden="true">→</span></a></li></ol>
+   <p class="note" style="margin-top:20px">Titles are the ones people held on the day.</p>
+  </section>
  </div>
 </div>
 
@@ -713,7 +716,7 @@ dl.facts dd{margin:2px 0 0}
  <section class="head v2"><div class="wrap"><h1>Privacy</h1><p class="lede">What we collect, why, and how to have it removed.</p></div></section>
  <div class="wrap body"><div class="prose">
   <h2>This website</h2><p>The site sets no cookies and runs no analytics, so we have no idea how many people read this sentence. It loads nothing from other companies, with one exception that you choose.</p>
-  <h2>The calendar</h2><p>Our events calendar is kept with Google. If you press “Show the calendar here” on <a href="#calendar">the calendar page</a>, it loads from Google, which then receives your internet address and may set cookies of its own. Until you press it, nothing is loaded. If you subscribe, your calendar app fetches the events from Google. Subscribing does not sign you up for the letters.</p>
+  <h2>The calendar</h2><p>Our events calendar is kept with Google. If you press “Show the calendar here” on <a href="#calendar">the calendar and record page</a>, it loads from Google, which then receives your internet address and may set cookies of its own. Until you press it, nothing is loaded. If you subscribe, your calendar app fetches the events from Google. Subscribing does not sign you up for the letters.</p>
   <h2>When you write to us</h2><p>We keep your message and address so that we can answer you. Our mail is held by Zoho.</p>
   <h2>The letters</h2><p>If you ask for the letters, we use your email address to send them and for nothing else. You can leave at any time by replying, and we will take your address off the list.</p>
   <h2>Registering for an event</h2><p>Registration uses Microsoft Forms. We use what you enter to plan the event and to reach you about it. We do not publish it or sell it, and registering does not sign you up for the letters.</p>
