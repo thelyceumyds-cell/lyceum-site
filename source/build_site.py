@@ -47,18 +47,18 @@ R = [
  dict(slug='record-2026-12-07-what-nobody-tells-you', day='7', mon='December 2026', dt='2026-12-07', title='What Nobody Tells You',
       blurb='A conversation with Lance Torgerson, founder of Noralta Lodge, on business, life and Canada.',
       q='What should young people be doing? And why is BC losing them?',
-      body=['On the last day of classes, Lance Torgerson came to talk about business, life and Canada. No slides and no speech: a moderated free-for-all.'],
+      body=['On the last day of classes, Lance Torgerson came to talk about business, life and Canada. No slides, no speech, just a moderated free-for-all.'],
       facts=[('Date','<time datetime="2026-12-07">Monday 7 December 2026</time>'),('Time','16:30 to 18:00, Victoria time'),('Place','MacLaurin Building D288, University of Victoria'),('Guest','Lance Torgerson, founder of Noralta Lodge')]),
  dict(slug='record-2026-11-27-who-decides', day='27', mon='November 2026', dt='2026-11-27', title='Who Decides, and What Is It All For?',
       blurb='Dr Christopher Ragan on growth, trade, wealth and who gets the last word.',
       q='Who should make the big economic decisions, experts or voters?',
-      body=['Dr Christopher Ragan opened with about twenty minutes on who should decide, and on what growth, trade and wealth are for. The rest of the evening belonged to the room.','It was the last of the November Fridays.'],
+      body=['Dr Christopher Ragan opened with about twenty minutes on who should decide, and on what growth, trade and wealth are for. Then the room took over for the rest of the evening.','It was the last of the November Fridays.'],
       facts=[('Date','<time datetime="2026-11-27">Friday 27 November 2026</time>'),('Time','17:00 to 18:30, Victoria time'),('Place','David Strong Building C116, University of Victoria'),('Guest','Dr Christopher Ragan, Max Bell Foundation Senior Fellow, Institute for Research on Public Policy')]),
  dict(slug='record-2026-10-02-markets-missiles-and-middle-powers', day='2', mon='October 2026', dt='2026-10-02', title='Markets, Missiles and Middle Powers', sub='Canada’s Reckoning',
       blurb='A day on trade, defence and Canada’s place in the world, with an admiral, a senator and about 135 people.',
       q='Your biggest ally is throwing tantrums. Trade is now a weapon. The world has lost its mind. What is a middle power to do?',
       body=['About 135 people spent a day at the University of Victoria on one question: how does a middle power get by when its closest ally becomes less reliable and trade is used as a weapon?',
-            'Students ran the day and opened it with their own papers. A Rear-Admiral gave the keynote and took questions on it. Two panels followed, one on defence and one on trade, and most of each was given over to questions from the floor.',
+            'Students ran the day and opened it with their own papers. A Rear-Admiral gave the keynote and took questions on it. Two panels followed, one on defence and one on trade, with most of the time given to questions from the floor.',
             'Diplomats, public servants and academics hosted the 25 tables, so a student with a question could put it to someone who had done the job.'],
       facts=[('Date','<time datetime="2026-10-02">Friday 2 October 2026</time>'),('Place','Michèle Pujol Room, Student Union Building, University of Victoria')],
       after='Held with the support of UVic’s Faculty of Social Sciences, the Canadian International Council (Victoria) and the CDA Institute.',
@@ -90,8 +90,8 @@ def rows(items, h):
         li.append(f'<li><a href="#{r["slug"]}"><span class="d">{d}</span><span><{h}>{r["title"]}</{h}><p>{r["blurb"]}</p></span><span class="arr" aria-hidden="true">→</span></a></li>')
     return '<ol class="record">' + ''.join(li) + '</ol>'
 t = t.replace('{{RECORD_FRONT}}', rows(R[:5], 'h3')).replace('{{RECORD_ALL}}', rows(R, 'h2'))
-UP = [dict(day='19–20', mon='January 2027', title='Tony Gill', blurb='Two days with Tony Gill. Time and room to come.'),
-      dict(day='29', mon='January 2027', title='An evening with Cael Husband', blurb='Friday 29 January. Time and room to come.')]
+UP = [dict(day='19–20', mon='January 2027', title='Tony Gill', blurb='Tony Gill is with us for two days. Times and rooms to follow.'),
+      dict(day='29', mon='January 2027', title='An evening with Cael Husband', blurb='A Friday evening with Cael. Time and room to follow.')]
 up = '<ol class="record upcoming">' + ''.join(f'<li><div class="row"><span class="d"><b>{u["day"]}</b> {u["mon"]}</span><span><h3>{u["title"]}</h3><p>{u["blurb"]}</p></span><span></span></div></li>' for u in UP) + '</ol>'
 t = t.replace('{{UPCOMING}}', up)
 pages = []
