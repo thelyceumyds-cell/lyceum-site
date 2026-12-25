@@ -116,13 +116,11 @@ for r in R:
 </div>''')
 t = t.replace('{{RECORD_PAGES}}', '\n'.join(pages))
 
-form = open(B + 'summit-block.html', encoding='utf-8').read() + '</div>'
-t = t.replace('{{SUMMIT_FORM}}', form)
 t = t.replace('{{CREST_DARK}}', 'crest-dark.svg').replace('{{CREST_LIGHT}}', 'crest-light.svg')
 
 search = ('The website of The Lyceum, a student-led forum of public inquiry at the University of Victoria in British Columbia. '
           'Readers move between pages on what the forum is, its Friday sittings, the record of past events, the convener, how to support, speak or join the letters, '
-          'its events calendar and a sign-up form for the Nexus Summit. ' + NAMES[pal] + ', with a colonnade and a rising sun.')
+          'its events calendar, a membership form and a sign-up form for the Nexus Summit. ' + NAMES[pal] + ', with a colonnade and a rising sun.')
 if mode == 'preview':
     headmeta = f'<meta name="claude:search" content="{search}">\n'
 else:

@@ -112,6 +112,7 @@ p{margin:0 0 1em}
 .card.ink a{color:#fff}
 .card.sun{background:var(--sun);color:var(--night)}
 .note{color:var(--muted);font-size:15px}
+.tally{margin:8px 0 40px}.tally iframe{display:block;width:100%;border:0;color-scheme:light}.tally .note{margin-top:8px}
 .rules{list-style:none;padding:0;margin:0 0 1.5em;counter-reset:r}
 .rules li{counter-increment:r;display:grid;grid-template-columns:48px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--rule);font-size:19px}
 .rules li:last-child{border-bottom:1px solid var(--rule)}
@@ -422,7 +423,7 @@ dl.facts dd{margin:2px 0 0}
    <p class="big">We meet on Fridays in term, and the format changes from week to week. Sometimes we debate and the room votes on who argued better. Sometimes a guest joins us with a view we need to hear. And sometimes we take apart a reading, which we send out early so everyone can read it first.</p>
    <p>Come with an opinion, and leave with a better one. Bring a friend who disagrees with you.</p>
    <h2>If it’s your first time</h2>
-   <p>Any student, any faculty, is welcome. It’s free, and there’s nothing to apply for. You don’t need to be an expert or know anyone. Come a few minutes early and say hello to whoever’s moderating. You can argue or just listen, though most people end up doing both.</p>
+   <p>Any student, any faculty, is welcome. It’s free, and there’s nothing to apply for. You don’t need to be an expert or know anyone. Come a few minutes early and say hello to whoever’s moderating. You can argue or just listen, though most people end up doing both. If you’d like to be a member, <a href="#join">join here</a>.</p>
    <h2>Ground rules</h2>
    <ol class="rules"><li>Say your view in one sentence before you defend it.</li><li>Ask a question before you make an argument.</li><li>Tell us what evidence would change your mind.</li><li>Go after the idea and leave the person alone.</li><li>One person talks at a time.</li><li>Silly hills are allowed.</li></ol>
    <p>If something in a session bothered you, have a quiet word with the moderator afterwards.</p>
@@ -591,6 +592,8 @@ dl.facts dd{margin:2px 0 0}
  <section class="head v2"><div class="wrap"><h1>Get involved</h1><p class="lede"><a href="mailto:gilbert@lyceumforum.org">gilbert@lyceumforum.org</a></p><p style="margin-top:12px">Instagram: <a href="https://www.instagram.com/thelyceum.yds/">@thelyceum.yds</a></p></div></section>
  <div class="wrap body cols">
   <div class="prose">
+   <h2 id="join">Join The Lyceum</h2><p>Membership is free and open to any student, in any faculty.</p>
+   <div class="tally"><iframe data-tally-src="https://tally.so/embed/BEBqMA?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="1300" title="Join The Lyceum form"></iframe><p class="note">Form not showing? <a href="https://tally.so/r/BEBqMA">Open it on Tally</a>.</p></div>
    <h2>Propose a question</h2><p>What should we be arguing about? Send us a topic, and tell us who should be in the room.</p>
    <h2>Help run it</h2><p>Students run every part of The Lyceum: outreach, writing, moderating, photographs, and the day itself. No experience needed. Just tell us what you’d like to try.</p>
    <h2>Come and speak</h2><p>Think you should be in the room as a guest? Tell us what you’d argue. There’s <a href="#speak">a page for speakers and delegations</a>.</p>
@@ -608,100 +611,7 @@ dl.facts dd{margin:2px 0 0}
  <div class="wrap body cols">
   <div>
    <h2>Tell us you’re interested</h2>
-   <div data-summit><form class="ask" action="mailto:gilbert@lyceumforum.org?subject=Nexus%20Summit%3A%20I%20am%20interested" method="post" enctype="text/plain"><fieldset class="part"><div><label for="summit-name">Your name</label><input class="line" id="summit-name" name="name" data-label="Your name" required data-needed aria-describedby="summit-name-wrong" type="text" autocomplete="name" maxlength="200"><p class="wrong" id="summit-name-wrong" data-missing="Enter your name." hidden></p></div><div><label for="summit-email">Email</label><input class="line" id="summit-email" name="email" data-label="Email" required data-needed aria-describedby="summit-email-wrong" type="email" autocomplete="email" maxlength="200" spellcheck="false"><p class="wrong" id="summit-email-wrong" data-missing="Enter your full email address, with the @ and what follows it." hidden></p></div><div><label for="summit-organisation">University or organisation</label><input class="line" id="summit-organisation" name="organisation" data-label="University or organisation" required data-needed aria-describedby="summit-organisation-wrong" type="text" autocomplete="organization" maxlength="200"><p class="wrong" id="summit-organisation-wrong" data-missing="Enter your university or organisation." hidden></p></div><div><label for="summit-country">Country you live in</label><input class="line" id="summit-country" name="country" data-label="Country you live in" required data-needed aria-describedby="summit-country-wrong" type="text" autocomplete="country-name" maxlength="200"><p class="wrong" id="summit-country-wrong" data-missing="Enter the country you live in." hidden></p></div><div><label for="summit-role">Which describes you best?</label><select class="line" id="summit-role" name="role" data-label="Which describes you best?" required data-needed aria-describedby="summit-role-wrong"><option value="">Choose one</option><option>Undergraduate, first or second year</option><option>Undergraduate, third year or above</option><option>Master’s student</option><option>Doctoral student</option><option>Academic or university staff</option><option>In business or farming</option><option>Public servant or diplomat</option><option>Something else</option></select><p class="wrong" id="summit-role-wrong" data-missing="Choose the closest one." hidden></p></div><div><label for="summit-field">Field of study or work</label><input class="line" id="summit-field" name="field" data-label="Field of study or work" required data-needed aria-describedby="summit-field-wrong" type="text" maxlength="200"><p class="wrong" id="summit-field-wrong" data-missing="Enter your field of study or work." hidden></p></div></fieldset><fieldset aria-describedby="summit-interest-wrong"><legend>What would you like to do? Tick all that fit.</legend><div class="choices"><label for="summit-way-1"><input type="checkbox" id="summit-way-1" name="interest" value="Attend in person">Attend in person</label><label for="summit-way-2"><input type="checkbox" id="summit-way-2" name="interest" value="Follow it online">Follow it online</label><label for="summit-way-3"><input type="checkbox" id="summit-way-3" name="interest" value="Help organise it">Help organise it</label><label for="summit-way-4"><input type="checkbox" id="summit-way-4" name="interest" value="Partner with us">Partner with us</label></div><p class="wrong" id="summit-interest-wrong" data-missing="Tick at least one." hidden></p></fieldset><fieldset class="part" data-only="visit"><legend>If you would like to attend in person</legend><div><label for="summit-visa">Would you need a visa to visit Canada?</label><select class="line" id="summit-visa" name="visa" data-label="Would you need a visa to visit Canada?" data-needed aria-describedby="summit-visa-wrong"><option value="">Choose one</option><option>Yes</option><option>No</option><option>Not sure</option></select><p class="wrong" id="summit-visa-wrong" data-missing="Choose an answer." hidden></p></div><div><label for="summit-passport">Do you have a passport?</label><p class="hint" id="summit-passport-hint">Please don’t send us the number.</p><select class="line" id="summit-passport" name="passport" data-label="Do you have a passport?" data-needed aria-describedby="summit-passport-hint summit-passport-wrong"><option value="">Choose one</option><option>Yes, valid past the end of 2027</option><option>Yes, but it expires by the end of 2027</option><option>Not yet</option></select><p class="wrong" id="summit-passport-wrong" data-missing="Choose an answer." hidden></p></div><div><label for="summit-travel">Could you pay for your travel?</label><p class="hint" id="summit-travel-hint">This helps us plan. It isn’t an offer of funding.</p><select class="line" id="summit-travel" name="travel" data-label="Could you pay for your travel?" data-needed aria-describedby="summit-travel-hint summit-travel-wrong"><option value="">Choose one</option><option>Yes, or my organisation could</option><option>In part</option><option>No, I would need full support</option></select><p class="wrong" id="summit-travel-wrong" data-missing="Choose an answer." hidden></p></div><div><label for="summit-record">Tell us about something you have built, led or delivered</label><p class="hint" id="summit-record-hint">Optional. It helps us choose. A few sentences are enough.</p><textarea class="line" id="summit-record" name="record" data-label="Tell us about something you have built, led or delivered" aria-describedby="summit-record-hint" rows="4" maxlength="600"></textarea></div></fieldset><fieldset class="part" data-only="help"><legend>If you would like to help or partner</legend><div><label for="summit-help">How would you like to help or partner?</label><p class="hint" id="summit-help-hint">Optional.</p><textarea class="line" id="summit-help" name="help" data-label="How would you like to help or partner?" aria-describedby="summit-help-hint" rows="4" maxlength="400"></textarea></div></fieldset><fieldset class="part"><div><label for="summit-topic">Which product, sector or trade problem interests you most?</label><p class="hint" id="summit-topic-hint">Optional. Cocoa, farm machinery, payments: anything you know or want to work on.</p><input class="line" id="summit-topic" name="topic" data-label="Which product, sector or trade problem interests you most?" aria-describedby="summit-topic-hint" type="text" maxlength="200"></div><div><label for="summit-heard">How did you hear about the summit?</label><p class="hint" id="summit-heard-hint">Optional.</p><input class="line" id="summit-heard" name="heard" data-label="How did you hear about the summit?" aria-describedby="summit-heard-hint" type="text" maxlength="200"></div></fieldset><div><button>Write the email</button><p class="wrong" data-failed role="alert" hidden>That didn’t go through. Your answers are still here, so try again, or write to gilbert@lyceumforum.org.</p><p class="small">This opens an email with your answers, ready for you to send. We’ll use your answers to plan the summit, choose who attends and write to you about it. They don’t sign you up for the letters. See our <a href="#privacy">privacy note</a>.</p></div></form><div class="after" tabindex="-1" data-after hidden><h2>One more step: send the email</h2><p>Your email app should have opened with the message below. Nothing reaches us until you send it. If no app opened, copy the message and send it to <a href="mailto:gilbert@lyceumforum.org">gilbert@lyceumforum.org</a>.</p><pre data-message></pre><p><button type="button" data-copy>Copy the message</button> <span role="status" data-copied></span></p><p class="more"><a href="#summit-name" data-back>Change your answers</a></p></div><script data-preview>
-    {
-      const box = document.currentScript.closest('[data-summit]');
-      const form = box.querySelector('form');
-      const after = box.querySelector('[data-after]');
-      const failed = box.querySelector('[data-failed]');
-      const send = form.querySelector('button');
-      const label = send.textContent;
-      const lines = [...form.querySelectorAll('.line')];
-      const boxes = [...form.querySelectorAll('[name="interest"]')];
-      const mark = (fields, note, ok) => {
-        for (const f of fields) ok ? f.removeAttribute('aria-invalid') : f.setAttribute('aria-invalid', 'true');
-        note.textContent = ok ? '' : note.dataset.missing;
-        note.hidden = ok;
-        return ok;
-      };
-      const noteFor = (f) => document.getElementById(`${f.id}-wrong`);
-      const lineOk = (f) => !('needed' in f.dataset) || mark([f], noteFor(f), f.value.trim() !== '' && f.validity.valid);
-      const asked = () => lines.filter((f) => !f.matches(':disabled'));
-      const boxesOk = () => mark(boxes, document.getElementById('summit-interest-wrong'), boxes.some((b) => b.checked));
-      const finish = () => { form.hidden = true; after.hidden = false; after.focus(); after.scrollIntoView({ block: 'center' }); };
-
-      // questions about visiting, helping and partnering show only to people who tick those boxes
-      const extras = [...form.querySelectorAll('[data-only]')];
-      const show = () => {
-        const wants = { visit: boxes[0].checked, help: boxes[2].checked || boxes[3].checked };
-        for (const part of extras) part.hidden = part.disabled = !wants[part.dataset.only];
-      };
-      for (const f of lines) f.required = 'needed' in f.dataset;
-      form.addEventListener('change', show);
-      form.addEventListener('reset', () => setTimeout(show));
-      addEventListener('pageshow', show);
-      show();
-
-      form.noValidate = true;
-      // once a field is marked wrong, clear the mark as soon as it is put right
-      form.addEventListener('input', (e) => {
-        if (e.target.getAttribute('aria-invalid')) e.target.name === 'interest' ? boxesOk() : lineOk(e.target);
-      });
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (send.disabled) return;
-        failed.hidden = true;
-        const bad = asked().filter((f) => !lineOk(f));
-        if (!boxesOk()) bad.push(boxes[0]);
-        bad.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
-        if (bad.length) return bad[0].focus();
-
-        if (!('sheet' in form.dataset)) {
-          const message = [
-            `I would like to: ${boxes.filter((b) => b.checked).map((b) => b.value).join(', ')}`,
-            ...asked().filter((f) => f.value.trim()).map((f) => `${f.dataset.label.replace(/([^?])$/, '$1:')} ${f.value.trim()}`),
-          ].join('\n');
-          box.querySelector('[data-message]').textContent = message;
-          finish();
-          location.href = `${form.getAttribute('action')}&body=${encodeURIComponent(message.replaceAll('\n', '\r\n'))}`;
-          return;
-        }
-        send.disabled = true;
-        send.textContent = 'Sending…';
-        try {
-          const answers = new URLSearchParams(new FormData(form));
-          answers.set('reply', 'json');
-          const reply = await fetch(form.action, { method: 'POST', body: answers });
-          if (!(await reply.json()).ok) throw new Error('refused');
-          form.reset();
-          finish();
-        } catch {
-          failed.hidden = false;
-        } finally {
-          send.disabled = false;
-          send.textContent = label;
-        }
-      });
-      box.querySelector('[data-copy]')?.addEventListener('click', async () => {
-        const said = box.querySelector('[data-copied]');
-        const message = box.querySelector('[data-message]');
-        try {
-          await navigator.clipboard.writeText(message.textContent);
-          said.textContent = 'Copied.';
-        } catch {
-          getSelection().selectAllChildren(message);
-          said.textContent = 'The message is selected. Copy it from here.';
-        }
-      });
-      box.querySelector('[data-back]')?.addEventListener('click', (e) => {
-        e.preventDefault();
-        after.hidden = true;
-        form.hidden = false;
-        box.querySelector('[data-copied]').textContent = '';
-        lines[0].focus();
-      });
-    }
-  </script></div>
+   <div class="tally"><iframe data-tally-src="https://tally.so/embed/e5E8kE?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="1100" title="The Nexus Summit form"></iframe><p class="note">Form not showing? <a href="https://tally.so/r/e5E8kE">Open it on Tally</a>.</p></div>
   </div>
   <aside class="side">
    <div class="card ink"><h2>What it is</h2><p>The Lyceum is hosting the summit in collaboration with The African Nexus. About 150 people will take part, four in five of them students from Canadian and African universities. They will work on how trade can grow in both directions, with academics, diplomats and firms in the room.</p></div>
@@ -716,12 +626,13 @@ dl.facts dd{margin:2px 0 0}
 <div data-page="privacy" data-title="Privacy | The Lyceum, University of Victoria" hidden>
  <section class="head v2"><div class="wrap"><h1>Privacy</h1><p class="lede">What we collect, why, and how to have it removed.</p></div></section>
  <div class="wrap body"><div class="prose">
-  <h2>This website</h2><p>The site sets no cookies and runs no analytics, so we have no idea how many people read this sentence. It loads nothing from other companies, with one exception that you choose.</p>
+  <h2>This website</h2><p>The site sets no cookies and runs no analytics, so we have no idea how many people read this sentence. It loads nothing from other companies, except the calendar when you ask for it and our forms when you open them.</p>
   <h2>The calendar</h2><p>Our events calendar is kept with Google. If you press “Show the calendar here” on <a href="#calendar">the calendar and record page</a>, it loads from Google, which then receives your internet address and may set cookies of its own. Until you press it, nothing is loaded. If you subscribe, your calendar app fetches the events from Google. Subscribing does not sign you up for the letters.</p>
   <h2>When you write to us</h2><p>We keep your message and address so that we can answer you. Our mail is held by Zoho.</p>
+  <h2>Our forms</h2><p>The membership and summit forms run on Tally. When you open the page with a form, it loads from Tally, which receives your internet address. Your answers are kept with Tally and sent to us by email. We don’t publish them or sell them.</p>
   <h2>The letters</h2><p>If you ask for the letters, we use your email address to send them and for nothing else. You can leave any time by replying, and we’ll take you off the list.</p>
-  <h2>Registering for an event</h2><p>Registration uses Microsoft Forms. We use what you enter to plan the event and to reach you about it. We don’t publish it or sell it, and registering doesn’t sign you up for the letters.</p>
-  <h2>The summit form</h2><p>If you tell us you’re interested in the Nexus Summit, we use your answers to plan it, to choose who attends and to write to you about it, and for nothing else. If you want to come in person, we also ask whether you need a visa, whether you have a passport and whether you could pay for your travel. We don’t ask for passport numbers on the form. They reach us as an email, and are kept with our mail. Filling in the form doesn’t sign you up for the letters.</p>
+  <h2>Joining and registering</h2><p>When you join The Lyceum or register for an event, we use what you enter to plan the event and to reach you about it. We don’t publish it or sell it, and doing so doesn’t sign you up for the letters.</p>
+  <h2>The summit form</h2><p>If you tell us you’re interested in the Nexus Summit, we use your answers to plan it, to choose who attends and to write to you about it, and for nothing else. If you want to come in person, we also ask whether you need a visa, whether you have a passport and whether you could pay for your travel. We don’t ask for passport numbers on the form. Filling in the form doesn’t sign you up for the letters.</p>
   <h2>Photographs and recordings</h2><p>Events may be photographed or recorded, and we say so when you register. If you’d rather not appear, just tell us at the door. If you’re in a picture we’ve published and want it taken down, write to us and we’ll do it.</p>
   <h2>Your information</h2><p>To see what we hold about you, correct it or have it deleted, write to <a href="mailto:gilbert@lyceumforum.org">gilbert@lyceumforum.org</a>.</p>
   <p class="note">Last changed on 25 December 2026.</p>
@@ -745,7 +656,7 @@ dl.facts dd{margin:2px 0 0}
     <p>Its campus club, The Lyceum - UVic, is ratified by the University of Victoria Students’ Society.</p>
     <p>We acknowledge and respect the <span translate="no">Lək̓ʷəŋən</span> (<span translate="no">Songhees</span> and <span translate="no">Xʷsepsəm/Esquimalt</span>) Peoples on whose territory the university stands, and the <span translate="no">Lək̓ʷəŋən</span> and <span translate="no">W̱SÁNEĆ</span> Peoples whose historical relationships with the land continue to this day.</p>
    </div>
-   <ul><li><a href="#summit">The Nexus Summit</a></li><li><a href="#speak">Come and speak</a></li><li><a href="#contact">Get involved</a></li><li><a href="#privacy">Privacy</a></li><li><a href="https://www.instagram.com/thelyceum.yds/">Instagram</a></li><li><a href="mailto:gilbert@lyceumforum.org">gilbert@lyceumforum.org</a></li></ul>
+   <ul><li><a href="#summit">The Nexus Summit</a></li><li><a href="#speak">Come and speak</a></li><li><a href="#join">Join The Lyceum</a></li><li><a href="#contact">Get involved</a></li><li><a href="#privacy">Privacy</a></li><li><a href="https://www.instagram.com/thelyceum.yds/">Instagram</a></li><li><a href="mailto:gilbert@lyceumforum.org">gilbert@lyceumforum.org</a></li></ul>
   </div>
   <p class="motto"><span lang="la">Iuvenis, stultus, quaerens</span><span>I do not know. Yet.</span></p>
  </div>
@@ -769,7 +680,15 @@ dl.facts dd{margin:2px 0 0}
   bar.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); menu.textContent = 'Menu';
   if (target && target !== page && !target.matches('[data-page]')) target.scrollIntoView(); else scrollTo(0, 0);
  };
- addEventListener('hashchange', show); show();
+ const tally = () => {
+  const page = all.find((p) => !p.hidden);
+  if (!page.querySelector('iframe[data-tally-src]')) return;
+  if (window.Tally) return window.Tally.loadEmbeds();
+  if (document.getElementById('tally-js')) return;
+  const s = document.createElement('script'); s.id = 'tally-js'; s.src = 'https://tally.so/widgets/embed.js'; s.onload = () => window.Tally.loadEmbeds();
+  document.body.append(s);
+ };
+ addEventListener('hashchange', () => { show(); tally(); }); show(); tally();
 
  const field = document.getElementById('calendar-feed');
  const copy = document.getElementById('calendar-copy');
