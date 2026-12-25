@@ -206,6 +206,15 @@ dl.facts dd{margin:2px 0 0}
 .prog ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
 .prog ul b{font-weight:600}
 
+/* hidden details */
+.hunt h2{margin-top:14px}
+.hunt .fine{font-size:14px;color:var(--muted);margin-top:12px}
+.foot .hunt-hint{margin:28px 0 0;font-family:var(--serif);font-style:italic;font-size:17px}
+.foot .hunt-hint a{color:#d9dccd;text-decoration-color:rgba(214,217,234,.35)}
+.head.eclipse::after{background:radial-gradient(circle at 24% 28%,transparent 0 19%,var(--sun) 19.6%)}
+.laurel{height:.62em;width:auto;margin-left:.18em;vertical-align:.02em;color:var(--sun)}
+.tiers .stamped{position:relative}
+.tiers .stamp{position:absolute;right:10px;bottom:10px;width:22px;height:auto;opacity:.3}
 /* letters sign-up */
 .signup{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin:0 0 1em}
 .signup .sf{margin:0;display:flex;flex-direction:column;gap:6px;flex:1 1 220px}
@@ -317,7 +326,7 @@ dl.facts dd{margin:2px 0 0}
   <dl class="tiers">
    <div><dt><span lang="la">Patronus</span> <small>patron</small></dt><dd>Funds a conference or seminar, with your name on one panel or session. Your logo on the season’s promotional materials, a mention from the stage at each larger event, four reserved seats at each, and invitations for two people to private receptions.</dd></div>
    <div><dt><span lang="la">Fautor</span> <small>backer</small></dt><dd>Funds a standard event with a recorded or livestreamed panel. Your logo on the website, programmes, event materials and recordings, thanks from the stage at one event, two reserved seats at each larger event, and early word on the full season with direct invitations.</dd></div>
-   <div><dt><span lang="la">Amicus</span> <small>friend</small></dt><dd>Funds one panel. Your logo on the website and programmes, thanks in our public annual summary, and early word and seats for our events.</dd></div>
+   <div class="stamped"><svg class="stamp" viewBox="0 0 1880 1900" aria-hidden="true" focusable="false"><use href="#crest"/></svg><dt><span lang="la">Amicus</span> <small>friend</small></dt><dd>Funds one panel. Your logo on the website and programmes, thanks in our public annual summary, and early word and seats for our events.</dd></div>
   </dl>
   <p><b>Who you reach:</b> about 25 people every Friday, about 135 at the October 2026 forum, and about 150 expected at the Nexus Summit.</p>
   <p>Every partner gets a short attendance report after each event. Media and in-kind partners are very welcome too.</p>
@@ -338,16 +347,19 @@ dl.facts dd{margin:2px 0 0}
    </div>
    <ul><li><a href="/summit/">The Nexus Summit</a></li><li><a href="/speak/">Come and speak</a></li><li><a href="/join/">Join The Lyceum</a></li><li><a href="/letters/">Letters</a></li><li><a href="/get-involved/">Get involved</a></li><li><a href="/convener/">The convener</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="https://www.instagram.com/thelyceum.yds/">Instagram</a></li><li><a href="mailto:gilbert@lyceumforum.org">gilbert@lyceumforum.org</a></li></ul>
   </div>
+  <p class="hunt-hint"><a href="/why/#hunt">Ten secrets lie in wait for the keen of eye.</a></p>
   <p class="motto"><span lang="la">Iuvenis, stultus, quaerens</span><span>I do not know. Yet.</span></p>
  </div>
 </footer>
 
 <script>{
+ console.log('%cSalve, quaerens.', 'font:italic 20px Georgia,serif;color:#e3a72f');
+ console.log('You opened the console, so you have found one of the ten secrets. Keep looking.');
  const bar = document.getElementById('bar');
  const menu = bar.querySelector('.menu');
  menu.addEventListener('click', () => { const open = bar.classList.toggle('open'); menu.setAttribute('aria-expanded', open); menu.textContent = open ? 'Close' : 'Menu'; });
  // links from the old one-page site, like lyceumforum.org/#summit, still land on the right page
- const old = {"front": "/", "why": "/why/", "fridays": "/fridays/", "record": "/record/", "record-2026-12-07-what-nobody-tells-you": "/record/2026-12-07-what-nobody-tells-you/", "record-2026-11-27-who-decides": "/record/2026-11-27-who-decides/", "record-2026-10-02-markets-missiles-and-middle-powers": "/record/2026-10-02-markets-missiles-and-middle-powers/", "record-2026-10-01-extinction-level-threats": "/record/2026-10-01-extinction-level-threats/", "record-2026-08-23-whose-canada": "/record/2026-08-23-whose-canada/", "record-2026-07-27-africa-and-the-world": "/record/2026-07-27-africa-and-the-world/", "convener": "/convener/", "support": "/support/", "letters": "/letters/", "speak": "/speak/", "join": "/join/", "contact": "/get-involved/", "summit": "/summit/", "privacy": "/privacy/", "floor": "/#floor", "ground": "/#ground", "lf-email": "/#lf-email", "lf-name": "/#lf-name", "calendar": "/record/#calendar", "calendar-feed": "/record/#calendar-feed", "calendar-copy": "/record/#calendar-copy", "calendar-said": "/record/#calendar-said", "calendar-view": "/record/#calendar-view", "calendar-load": "/record/#calendar-load", "calendar-show": "/record/#calendar-show", "calendar-note": "/record/#calendar-note", "past": "/record/#past", "ll-email": "/letters/#ll-email", "ll-name": "/letters/#ll-name"};
+ const old = {"front": "/", "why": "/why/", "fridays": "/fridays/", "record": "/record/", "record-2026-12-07-what-nobody-tells-you": "/record/2026-12-07-what-nobody-tells-you/", "record-2026-11-27-who-decides": "/record/2026-11-27-who-decides/", "record-2026-10-02-markets-missiles-and-middle-powers": "/record/2026-10-02-markets-missiles-and-middle-powers/", "record-2026-10-01-extinction-level-threats": "/record/2026-10-01-extinction-level-threats/", "record-2026-08-23-whose-canada": "/record/2026-08-23-whose-canada/", "record-2026-07-27-africa-and-the-world": "/record/2026-07-27-africa-and-the-world/", "convener": "/convener/", "support": "/support/", "letters": "/letters/", "speak": "/speak/", "join": "/join/", "contact": "/get-involved/", "summit": "/summit/", "privacy": "/privacy/", "floor": "/#floor", "ground": "/#ground", "lf-email": "/#lf-email", "lf-name": "/#lf-name", "hunt": "/why/#hunt", "calendar": "/record/#calendar", "calendar-feed": "/record/#calendar-feed", "calendar-copy": "/record/#calendar-copy", "calendar-said": "/record/#calendar-said", "calendar-view": "/record/#calendar-view", "calendar-load": "/record/#calendar-load", "calendar-show": "/record/#calendar-show", "calendar-note": "/record/#calendar-note", "past": "/record/#past", "ll-email": "/letters/#ll-email", "ll-name": "/letters/#ll-name"};
  const h = decodeURIComponent(location.hash.slice(1));
  if (h && !document.getElementById(h) && old[h]) location.replace(old[h]);
  const here = location.pathname;

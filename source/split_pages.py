@@ -66,6 +66,8 @@ legacy = {p: route(p) for p in pages if p not in ('not-found',)}
 legacy.update({i: route(p) + '#' + i for i, p in ids.items() if i not in legacy and p != 'not-found'})
 
 script_new = '''<script>{
+ console.log('%cSalve, quaerens.', 'font:italic 20px Georgia,serif;color:#e3a72f');
+ console.log('You opened the console, so you have found one of the ten secrets. Keep looking.');
  const bar = document.getElementById('bar');
  const menu = bar.querySelector('.menu');
  menu.addEventListener('click', () => { const open = bar.classList.toggle('open'); menu.setAttribute('aria-expanded', open); menu.textContent = open ? 'Close' : 'Menu'; });
@@ -151,6 +153,10 @@ for p in order:
     doc = doc.replace('href="apple-touch-icon.png"', 'href="/apple-touch-icon.png"').replace('href="crest-dark.svg"', 'href="/crest-dark.svg"').replace('href="crest-light.svg"', 'href="/crest-light.svg"')
     doc = doc.replace('</head>', ld(p) + '</head>', 1)
     doc = rewrite_links(doc, p)
+    if p == 'privacy':
+        doc = doc.replace('<p class="motto"><span lang="la">Iuvenis, stultus, quaerens</span>', '<p class="motto"><span lang="la">Iuvenis, stultus, quaerens<span aria-hidden="true">, ridens</span></span>', 1)
+    if p == 'convener':
+        doc = doc.replace('<main', '<!-- Salve, quaerens. You looked behind the page, and that is one of the ten secrets. -->\n<main', 1)
     r = route(p)
     path = SITE + ('/index.html' if r == '/' else r if r.endswith('.html') else r + 'index.html')
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -160,6 +166,6 @@ for p in order:
 urls = [r for r, _, _ in written if not r.endswith('.html')]
 open(f'{SITE}/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'<url><loc>{ORIGIN}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
-open(f'{SITE}/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n')
+open(f'{SITE}/robots.txt', 'w').write(f'# Salve, quaerens. Robots may pass, and you have found one of the ten secrets.\nUser-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n')
 for r, path, n in written:
     print(f'{r:60} {n}')

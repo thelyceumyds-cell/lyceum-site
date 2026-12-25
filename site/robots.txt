@@ -1,3 +1,4 @@
+# Salve, quaerens. Robots may pass, and you have found one of the ten secrets.
 User-agent: *
 Allow: /
 Sitemap: https://lyceumforum.org/sitemap.xml

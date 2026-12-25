@@ -87,7 +87,7 @@ def rows(items, h):
     for r in items:
         d = f'<b>{r["day"]}</b> {r["mon"]}'
         d = f'<time datetime="{r["dt"]}">{d}</time>' if r['dt'] else d
-        li.append(f'<li><a href="#{r["slug"]}"><span class="d">{d}</span><span><{h}>{r["title"]}</{h}><p>{r["blurb"]}</p></span><span class="arr" aria-hidden="true">→</span></a></li>')
+        li.append(f'<li><a href="#{r["slug"]}"><span class="d">{d}</span><span><{h}>{r["title"]}</{h}><p>{r["blurb"]}</p></span><span class="arr" aria-hidden="true">{'λ' if r['slug'].endswith('2026-07-27-africa-and-the-world') else '→'}</span></a></li>')
     return '<ol class="record">' + ''.join(li) + '</ol>'
 t = t.replace('{{RECORD_FRONT}}', rows(R[:5], 'h3')).replace('{{RECORD_ALL}}', rows(R, 'h2'))
 UP = [dict(day='19–20', mon='January 2027', title='Tony Gill', blurb='Tony Gill is with us for two days. Times and rooms to follow.'),

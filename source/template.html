@@ -186,6 +186,15 @@ dl.facts dd{margin:2px 0 0}
 .prog ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
 .prog ul b{font-weight:600}
 
+/* hidden details */
+.hunt h2{margin-top:14px}
+.hunt .fine{font-size:14px;color:var(--muted);margin-top:12px}
+.foot .hunt-hint{margin:28px 0 0;font-family:var(--serif);font-style:italic;font-size:17px}
+.foot .hunt-hint a{color:#d6d9ea;text-decoration-color:rgba(214,217,234,.35)}
+.head.eclipse::after{background:radial-gradient(circle at 24% 28%,transparent 0 19%,var(--sun) 19.6%)}
+.laurel{height:.62em;width:auto;margin-left:.18em;vertical-align:.02em;color:var(--sun)}
+.tiers .stamped{position:relative}
+.tiers .stamp{position:absolute;right:10px;bottom:10px;width:22px;height:auto;opacity:.3}
 /* letters sign-up */
 .signup{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin:0 0 1em}
 .signup .sf{margin:0;display:flex;flex-direction:column;gap:6px;flex:1 1 220px}
@@ -411,7 +420,7 @@ dl.facts dd{margin:2px 0 0}
   </article>
   <aside class="side">
    <div class="card"><h2 lang="la" class="lat">Iuvenis, stultus, quaerens</h2><p>The Latin around the crest means young, dumb, seeking. The first two are temporary. We mean to keep the third, to continually seek answers and never settle. To hunt knowledge voraciously.</p></div>
-   <div class="card"><svg class="crest-big" viewBox="0 0 1880 1900" role="img" aria-label="The crest of The Lyceum"><use href="#crest"/></svg><p>There are things hidden in the crest. Find more than six and <a href="#contact">tell us</a>.</p></div>
+   <div class="card hunt" id="hunt"><svg class="crest-big" viewBox="0 0 1880 1900" role="img" aria-label="The crest of The Lyceum"><use href="#crest"/></svg><h2>Hidden details</h2><p>Ten secrets lie in wait for the keen of eye. Ten things that do not belong where they stand. For the intrepid and the brave of heart, for the wanderer who seeks the mysteries, and for the hunter before whose gaze the hidden is revealed: find seven, and write to us at <a href="mailto:gilbert@lyceumforum.org?subject=Hidden%20details">gilbert@lyceumforum.org</a>. A seat at the front and a place at the speaker’s table await.</p><p class="fine">The small print: free to enter, nothing to buy, and it’s skill, not luck. Gilbert checks every entry. Each term, the first three people to send seven or more correct finds each win a reserved front-row seat at a sitting of their choice and dinner with that evening’s speaker. Finds in our letters count too. We reply to winners by email within a week. One win per person per term. We use your email only to reply.</p></div>
    <div class="card"><h2>The convener</h2><p>Gilbert Imoesi first convened The Lyceum in early 2026. <a class="go" href="#convener">More about Gilbert</a></p></div>
    <div class="card"><h2>Non-partisan</h2><p>The Lyceum doesn’t take political positions or endorse parties or candidates. Essays are signed, and they belong to the people who wrote them.</p></div>
   </aside>
@@ -420,7 +429,7 @@ dl.facts dd{margin:2px 0 0}
 
 <!-- FRIDAYS -->
 <div data-page="fridays" data-title="Fridays | The Lyceum, University of Victoria" hidden>
- <section class="head"><div class="wrap"><h1>Fridays</h1><p class="lede">About 25 people, one topic, and as long as it takes to work it out.</p></div></section>
+ <section class="head eclipse"><div class="wrap"><h1>Fridays</h1><p class="lede">About 25 people, one topic, and as long as it takes to work it out.</p></div></section>
  <div class="wrap body cols">
   <div class="prose">
    <p class="big">We meet on Fridays in term, and the format changes from week to week. Sometimes we debate and the room votes on who argued better. Sometimes a guest joins us with a view we need to hear. And sometimes we take apart a reading, which we send out early so everyone can read it first.</p>
@@ -512,7 +521,7 @@ dl.facts dd{margin:2px 0 0}
   <dl class="tiers">
    <div><dt><span lang="la">Patronus</span> <small>patron</small></dt><dd>Funds a conference or seminar, with your name on one panel or session. Your logo on the season’s promotional materials, a mention from the stage at each larger event, four reserved seats at each, and invitations for two people to private receptions.</dd></div>
    <div><dt><span lang="la">Fautor</span> <small>backer</small></dt><dd>Funds a standard event with a recorded or livestreamed panel. Your logo on the website, programmes, event materials and recordings, thanks from the stage at one event, two reserved seats at each larger event, and early word on the full season with direct invitations.</dd></div>
-   <div><dt><span lang="la">Amicus</span> <small>friend</small></dt><dd>Funds one panel. Your logo on the website and programmes, thanks in our public annual summary, and early word and seats for our events.</dd></div>
+   <div class="stamped"><svg class="stamp" viewBox="0 0 1880 1900" aria-hidden="true" focusable="false"><use href="#crest"/></svg><dt><span lang="la">Amicus</span> <small>friend</small></dt><dd>Funds one panel. Your logo on the website and programmes, thanks in our public annual summary, and early word and seats for our events.</dd></div>
   </dl>
   <p><b>Who you reach:</b> about 25 people every Friday, about 135 at the October 2026 forum, and about 150 expected at the Nexus Summit.</p>
   <p>Every partner gets a short attendance report after each event. Media and in-kind partners are very welcome too.</p>
@@ -536,7 +545,7 @@ dl.facts dd{margin:2px 0 0}
 
 <!-- SPEAK -->
 <div data-page="speak" data-title="Come and speak | The Lyceum, University of Victoria" hidden>
- <section class="head v3"><div class="wrap"><h1>Come and speak</h1><p class="lede">Bring twenty minutes and a point of view, and our students will bring the questions.</p></div></section>
+ <section class="head v3"><div class="wrap"><h1>Come and speak<svg class="laurel" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><path d="M20 62C18 44 19 24 26 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="13" cy="50" rx="4.2" ry="9" transform="rotate(-38 13 50)" fill="currentColor"/><ellipse cx="27" cy="44" rx="4.2" ry="9" transform="rotate(38 27 44)" fill="currentColor"/><ellipse cx="13" cy="34" rx="4.2" ry="9" transform="rotate(-34 13 34)" fill="currentColor"/><ellipse cx="29" cy="28" rx="4.2" ry="9" transform="rotate(40 29 28)" fill="currentColor"/><ellipse cx="16" cy="19" rx="4.2" ry="9" transform="rotate(-28 16 19)" fill="currentColor"/><ellipse cx="31" cy="12" rx="4.2" ry="9" transform="rotate(42 31 12)" fill="currentColor"/></svg></h1><p class="lede">Bring twenty minutes and a point of view, and our students will bring the questions.</p></div></section>
  <div class="wrap body cols">
   <div class="prose">
    <p class="big">If you’re visiting Victoria, our students would love to meet you. They read up on your country or field and its ties with Canada beforehand, so you can skip the basics.</p>
@@ -608,6 +617,7 @@ dl.facts dd{margin:2px 0 0}
   <h2>When you write to us</h2><p>We keep your message and address so that we can answer you. Our mail is held by Zoho.</p>
   <h2>Our forms</h2><p>The membership, summit and speaker forms run on Tally. When you open the page with a form, it loads from Tally, which receives your internet address. Your answers are kept with Tally and sent to us by email. We don’t publish them or sell them.</p>
   <h2>The letters</h2><p>The letters are sent with Mailchimp, so when you sign up, your email address and first name, if you give one, are held by Mailchimp. We use them to send the letters and for nothing else. The sign-up box on this site is a plain form: it loads nothing from Mailchimp until you press the button. Every letter has a link to leave, or you can reply and we’ll take you off the list.</p>
+  <h2>The hunt</h2><p>If you send us your finds for the hidden details, we use your email address to reply and for nothing else.</p>
   <h2>Joining and registering</h2><p>When you join The Lyceum or register for an event, we use what you enter to plan the event and to reach you about it. We don’t publish it or sell it, and doing so doesn’t sign you up for the letters.</p>
   <h2>The summit form</h2><p>If you tell us you’re interested in the Nexus Summit, we use your answers to plan it, to choose who attends and to write to you about it, and for nothing else. If you want to come in person, we also ask whether you need a visa, whether you have a passport and whether you could pay for your travel. We don’t ask for passport numbers on the form. Filling in the form doesn’t sign you up for the letters.</p>
   <h2>Photographs and recordings</h2><p>Events may be photographed or recorded, and we say so when you register. If you’d rather not appear, just tell us at the door. If you’re in a picture we’ve published and want it taken down, write to us and we’ll do it.</p>
@@ -618,7 +628,7 @@ dl.facts dd{margin:2px 0 0}
 
 <!-- NOT FOUND -->
 <div data-page="not-found" data-title="Not found | The Lyceum, University of Victoria" hidden>
- <section class="head v3"><div class="wrap"><h1>I do not know where that page is. Yet.</h1><p class="lede" style="font-size:24px"><a href="#front">Back to the front page</a>, or try <a href="#record">the record</a>.</p></div></section>
+ <section class="head v3"><div class="wrap"><h1>I do not know where that page is. Yet.</h1><p class="lede" style="font-size:24px"><a href="#front">Back to the front page</a>, or try <a href="#record">the record</a>.</p><p style="margin-top:20px;font-size:17px">Since you’re here: a page that isn’t there is one of the ten secrets. <a href="#hunt">What ten secrets?</a></p></div></section>
 </div>
 
 </main>
@@ -635,6 +645,7 @@ dl.facts dd{margin:2px 0 0}
    </div>
    <ul><li><a href="#summit">The Nexus Summit</a></li><li><a href="#speak">Come and speak</a></li><li><a href="#join">Join The Lyceum</a></li><li><a href="#letters">Letters</a></li><li><a href="#contact">Get involved</a></li><li><a href="#convener">The convener</a></li><li><a href="#privacy">Privacy</a></li><li><a href="https://www.instagram.com/thelyceum.yds/">Instagram</a></li><li><a href="mailto:gilbert@lyceumforum.org">gilbert@lyceumforum.org</a></li></ul>
   </div>
+  <p class="hunt-hint"><a href="#hunt">Ten secrets lie in wait for the keen of eye.</a></p>
   <p class="motto"><span lang="la">Iuvenis, stultus, quaerens</span><span>I do not know. Yet.</span></p>
  </div>
 </footer>

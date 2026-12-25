@@ -36,5 +36,12 @@ for (x, top, bot, w, s) in reversed(cols):
         fx = x + w*f
         out.append(f'<line x1="{fx:.1f}" y1="{top+cap*1.6:.1f}" x2="{fx:.1f}" y2="{bot-cap*1.6:.1f}" stroke="var(--cobalt)" stroke-width="{1.6*s+0.4:.1f}" opacity=".35"/>')
     out.append('</g>')
+# a small owl, Athena's bird, perched on the beam above the second column
+c = cols[1]; ox = c[0] + c[3]*0.5
+oy = a[1]-th0 + ((b[1]-th1) - (a[1]-th0)) * ((ox - (a[0]-14)) / ((b[0]+b[3]+6*b[4]) - (a[0]-14)))
+out.append(f'<g transform="translate({ox:.1f} {oy:.1f})">'
+           '<path d="M-5.6 0 C-7 -6 -6.4 -11 -4.6 -13.4 L-5.4 -17 L-2.4 -14.6 Q0 -15.4 2.4 -14.6 L5.4 -17 L4.6 -13.4 C6.4 -11 7 -6 5.6 0 Z" fill="#fff"/>'
+           '<circle cx="-2.2" cy="-11.2" r="1.5" fill="var(--sun)"/><circle cx="2.2" cy="-11.2" r="1.5" fill="var(--sun)"/>'
+           '<path d="M-0.8 -9.4 L0 -8 L0.8 -9.4 Z" fill="var(--sun)"/></g>')
 out.append('</svg>')
 print(''.join(out))
