@@ -52,7 +52,7 @@ DESC = {
  'why': 'Why The Lyceum exists, how it started in early 2026, and what the Latin around the crest means.',
  'fridays': 'Every Friday in term, about 25 young people take one topic and argue it out at the University of Victoria. Free, and open to anyone.',
  'record': 'What is coming up at The Lyceum, how to add it to your calendar, and the record of every sitting so far.',
- 'convener': 'Gilbert Imoesi first convened The Lyceum in early 2026.',
+ 'convener': 'Gilbert Imoesi grew up in Nigeria and first convened The Lyceum in early 2026, as a room to argue in public before going home to build.',
  'support': 'The Lyceum is free to attend because supporters pay for the room. Ways to support a season.',
  'letters': 'Letters from The Lyceum: the Friday theme, new positions and early word on bigger events.',
  'speak': 'Come and speak at The Lyceum. Bring twenty minutes and a point of view, and our students will bring the questions.',

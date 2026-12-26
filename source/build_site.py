@@ -45,20 +45,20 @@ t = t.replace('{{POSTER}}', poster)
 
 R = [
  dict(slug='record-2026-12-07-what-nobody-tells-you', day='7', mon='December 2026', dt='2026-12-07', title='What Nobody Tells You',
-      blurb='A conversation with Lance Torgerson, founder of Noralta Lodge, on business, life and Canada.',
+      blurb='What should young people be doing, and why is BC losing them? Lance Torgerson, founder of Noralta Lodge. No slides, no speech.',
       q='What should young people be doing? And why is BC losing them?',
       body=['On the last day of classes, Lance Torgerson came to talk about business, life and Canada. No slides, no speech, just a moderated free-for-all.'],
       facts=[('Date','<time datetime="2026-12-07">Monday 7 December 2026</time>'),('Time','16:30 to 18:00, Victoria time'),('Place','MacLaurin Building D288, University of Victoria'),('Guest','Lance Torgerson, founder of Noralta Lodge')]),
  dict(slug='record-2026-11-27-who-decides', day='27', mon='November 2026', dt='2026-11-27', title='Who Decides, and What Is It All For?',
-      blurb='Dr Christopher Ragan on growth, trade, wealth and who gets the last word.',
+      blurb='Experts or voters: who should make the big economic calls? Dr Christopher Ragan, then the room.',
       q='Who should make the big economic decisions, experts or voters?',
       body=['Dr Christopher Ragan opened with about twenty minutes on who should decide, and on what growth, trade and wealth are for. Then the room took over for the rest of the evening.','It was the last of the November Fridays.'],
       facts=[('Date','<time datetime="2026-11-27">Friday 27 November 2026</time>'),('Time','17:00 to 18:30, Victoria time'),('Place','David Strong Building C116, University of Victoria'),('Guest','Dr Christopher Ragan, Max Bell Foundation Senior Fellow, Institute for Research on Public Policy')]),
  dict(slug='record-2026-10-02-markets-missiles-and-middle-powers', day='2', mon='October 2026', dt='2026-10-02', title='Markets, Missiles and Middle Powers', sub='Canada’s Reckoning',
-      blurb='A day on trade, defence and Canada’s place in the world, with an admiral, a senator and about 135 people.',
+      blurb='An admiral, a senator, a former National Security and Intelligence Advisor and about 135 people, on what a middle power does now.',
       q='Your biggest ally is throwing tantrums. Trade is now a weapon. The world has lost its mind. What is a middle power to do?',
       body=['About 135 people spent a day at the University of Victoria on one question: how does a middle power get by when its closest ally becomes less reliable and trade is used as a weapon?',
-            'Students ran the day and opened it with their own papers. A Rear-Admiral gave the keynote and took questions on it. Two panels followed, one on defence and one on trade, with most of the time given to questions from the floor.',
+            'Students ran the day and opened it with their own papers. Rear-Admiral David Patchell, Commander of Maritime Forces Pacific, gave the keynote and took questions on it. Two panels followed, one on defence and one on trade, with most of the time given to questions from the floor.',
             'Diplomats, public servants and academics hosted the 25 tables, so a student with a question could put it to someone who had done the job.'],
       facts=[('Date','<time datetime="2026-10-02">Friday 2 October 2026</time>'),('Place','Michèle Pujol Room, Student Union Building, University of Victoria')],
       after='Held with the support of UVic’s Faculty of Social Sciences, the Canadian International Council (Victoria) and the CDA Institute.',
@@ -67,17 +67,17 @@ R = [
             ('The Hard Power Bill: After the Peace Dividend','Defence panel, moderated by Gilbert Imoesi',[('Jody Thomas','former Deputy Minister of National Defence and former National Security and Intelligence Advisor'),('Senator Rebecca Patterson','retired Rear-Admiral'),('Major-General Luc Girouard','Chief of Staff, Materiel Group, Department of National Defence'),('Penny Bryden','Professor of History, University of Victoria')]),
             ('Beyond the Border: Canada’s Other Cards','Economic panel',[('Phil Calvert','former Canadian Ambassador to Thailand, Cambodia and Laos'),('Edward Akuffo','Associate Professor and Head of Political Science, University of the Fraser Valley'),('Dan Ciuriak','Director, Ciuriak Consulting'),('Christopher Ragan','founding Director, Max Bell School of Public Policy, McGill University')])]),
  dict(slug='record-2026-10-01-extinction-level-threats', day='1', mon='October 2026', dt='2026-10-01', title='Extinction Level Threats in Our Time',
-      blurb='A talk and questions with Dan Ciuriak.',
+      blurb='Study history, read science fiction, and hedge. Dan Ciuriak on the threats that could end us.',
       q='Study history, read science fiction, and hedge.',
       body=['A talk by Dan Ciuriak, followed by questions.'],
       facts=[('Date','<time datetime="2026-10-01">Thursday 1 October 2026</time>'),('Time','16:00 to 17:30, Victoria time'),('Place','David Strong Building C130, University of Victoria'),('Guest','Dan Ciuriak, Director, Ciuriak Consulting')]),
  dict(slug='record-2026-08-23-whose-canada', day='23–25', mon='August 2026', dt=None, title='Whose Canada?', sub='Inheriting a Defaulted Contract',
-      blurb='A student panel at the Victoria Forum, and a delegation of about 40 UVic students.',
+      blurb='What does one generation owe the next? A student panel at the Victoria Forum, and a delegation of about 40 UVic students.',
       q='What does one generation owe the next?',
-      body=['The Lyceum took part in the Victoria Forum with a delegation of about 40 UVic students, and moderated a student panel there on what one generation owes the next.','The Victoria Forum is run by others, and the dates are theirs.'],
+      body=['The Lyceum took part in the Victoria Forum with a delegation of about 40 UVic students, and moderated a student panel there on what one generation owes the next.'],
       facts=[('Date','23 to 25 August 2026'),('Place','Victoria Forum')]),
  dict(slug='record-2026-07-27-africa-and-the-world', day='27', mon='July 2026', dt='2026-07-27', title='Africa and the World in the 21st Century',
-      blurb='Ambassador Charles Ray on Africa’s population and its weight in the world.',
+      blurb='By mid-century, about a quarter of the world will be African. Ambassador Charles Ray on whether numbers still bring power.',
       q='Do numbers still bring influence in an age of automation?',
       body=['By the middle of this century, about a quarter of the world’s people will be African. Population used to mean power, and the argument of the morning was whether it still does when machines can do so much of the work.','Ambassador Ray spoke with Gilbert Imoesi, who moderated, and then took questions from the audience.'],
       facts=[('Date','<time datetime="2026-07-27">Monday 27 July 2026</time>'),('Time','11:00, Victoria time'),('Place','Online'),('Guest','Ambassador Charles Ray, former United States Ambassador to Cambodia and Zimbabwe')]),
@@ -90,8 +90,8 @@ def rows(items, h):
         li.append(f'<li><a href="#{r["slug"]}"><span class="d">{d}</span><span><{h}>{r["title"]}</{h}><p>{r["blurb"]}</p></span><span class="arr" aria-hidden="true">{'λ' if r['slug'].endswith('2026-07-27-africa-and-the-world') else '→'}</span></a></li>')
     return '<ol class="record">' + ''.join(li) + '</ol>'
 t = t.replace('{{RECORD_FRONT}}', rows(R[:5], 'h3')).replace('{{RECORD_ALL}}', rows(R, 'h2'))
-UP = [dict(day='19–20', mon='January 2027', title='Tony Gill', blurb='Tony Gill is with us for two days. Times and rooms to follow.'),
-      dict(day='29', mon='January 2027', title='An evening with Cael Husband', blurb='A Friday evening with Cael, 17:30 to 19:00 in MacLaurin Building D109.')]
+UP = [dict(day='19–20', mon='January 2027', title='Tony Gill: [to confirm: topic]', blurb='[To confirm: who Tony Gill is, in one line.] Two days with us, Tuesday and Wednesday. [To confirm: what happens each day.] Times and rooms go out in the letters first.'),
+      dict(day='29', mon='January 2027', title='Cael Husband: [to confirm: the question of the evening]', blurb='[To confirm: who Cael Husband is, in one line.] Our first Friday of 2027. 17:30 to 19:00, MacLaurin Building D109. Free.')]
 up = '<ol class="record upcoming">' + ''.join(f'<li><div class="row"><span class="d"><b>{u["day"]}</b> {u["mon"]}</span><span><h3>{u["title"]}</h3><p>{u["blurb"]}</p></span><span></span></div></li>' for u in UP) + '</ol>'
 t = t.replace('{{UPCOMING}}', up)
 pages = []
