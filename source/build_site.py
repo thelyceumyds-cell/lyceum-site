@@ -55,7 +55,7 @@ R = [
       body=['Dr Christopher Ragan opened with about twenty minutes on who should decide, and on what growth, trade and wealth are for. Then the room took over for the rest of the evening.','It was the last of the November Fridays.'],
       facts=[('Date','<time datetime="2026-11-27">Friday 27 November 2026</time>'),('Time','17:00 to 18:30, Victoria time'),('Place','David Strong Building C116, University of Victoria'),('Guest','Dr Christopher Ragan, Max Bell Foundation Senior Fellow, Institute for Research on Public Policy')]),
  dict(slug='record-2026-10-02-markets-missiles-and-middle-powers', day='2', mon='October 2026', dt='2026-10-02', title='Markets, Missiles and Middle Powers', sub='Canada’s Reckoning',
-      blurb='An admiral, a senator, a former National Security and Intelligence Advisor and about 135 people, on what a middle power does now.',
+      blurb='Trade, defence and what a middle power does now: one day, 25 tables, two panels.',
       q='Your biggest ally is throwing tantrums. Trade is now a weapon. The world has lost its mind. What is a middle power to do?',
       body=['About 135 people spent a day at the University of Victoria on one question: how does a middle power get by when its closest ally becomes less reliable and trade is used as a weapon?',
             'Students ran the day and opened it with their own papers. Rear-Admiral David Patchell, Commander of Maritime Forces Pacific, gave the keynote and took questions on it. Two panels followed, one on defence and one on trade, with most of the time given to questions from the floor.',
@@ -90,8 +90,8 @@ def rows(items, h):
         li.append(f'<li><a href="#{r["slug"]}"><span class="d">{d}</span><span><{h}>{r["title"]}</{h}><p>{r["blurb"]}</p></span><span class="arr" aria-hidden="true">{'λ' if r['slug'].endswith('2026-07-27-africa-and-the-world') else '→'}</span></a></li>')
     return '<ol class="record">' + ''.join(li) + '</ol>'
 t = t.replace('{{RECORD_FRONT}}', rows(R[:5], 'h3')).replace('{{RECORD_ALL}}', rows(R, 'h2'))
-UP = [dict(day='19–20', mon='January 2027', title='Tony Gill: [to confirm: topic]', blurb='[To confirm: who Tony Gill is, in one line.] Two days with us, Tuesday and Wednesday. [To confirm: what happens each day.] Times and rooms go out in the letters first.'),
-      dict(day='29', mon='January 2027', title='Cael Husband: [to confirm: the question of the evening]', blurb='[To confirm: who Cael Husband is, in one line.] Our first Friday of 2027. 17:30 to 19:00, MacLaurin Building D109. Free.')]
+UP = [dict(day='19–20', mon='January 2027', title='Tony Gill', blurb='Tony Gill is a professor of political science at the University of Washington who studies religion, religious liberty and how societies govern themselves without the state. Two days with us, Tuesday and Wednesday. [To confirm: the topic of each day.] Times and rooms go out in the letters first.'),
+      dict(day='29', mon='January 2027', title='An evening with Cael Husband', blurb='Cael Husband works in the Victoria office of the Canadian Trade Commissioner Service, covering ocean and marine technology. [To confirm: the question of the evening.] Our first Friday sitting of 2027. 17:30 to 19:00, MacLaurin Building D109.')]
 up = '<ol class="record upcoming">' + ''.join(f'<li><div class="row"><span class="d"><b>{u["day"]}</b> {u["mon"]}</span><span><h3>{u["title"]}</h3><p>{u["blurb"]}</p></span><span></span></div></li>' for u in UP) + '</ol>'
 t = t.replace('{{UPCOMING}}', up)
 pages = []
