@@ -273,10 +273,30 @@ dl.facts dd{margin:2px 0 0}
 .portrait span{font-family:var(--serif);font-size:96px;color:#fff;line-height:1}
 .quote{font-family:var(--serif);font-size:clamp(26px,2.6vw,32px);line-height:1.25;margin:0}
 @media print{.bar,.foot,.hero-art,.head::after{display:none}.head,.hero,.band{background:none!important;color:#000!important}}
+
+/* analytics choice */
+.consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;max-width:560px;margin-left:auto;padding:18px 20px;background:var(--night);color:#f3f4fb;border-radius:18px;box-shadow:0 10px 40px rgba(12,14,29,.35);font-size:15px;line-height:1.5}
+.consent h2{font-size:26px;margin:0 0 .3em;color:#fff}
+.consent p{margin:0 0 12px}
+.consent a{color:#fff}
+.consent .btns{margin:0}
+.consent .btn{min-height:44px;font-size:15px}
+.consent .btn.line{color:#fff}
+.consent{border:1px solid #4a62e6}
+body:has(.bar.open) .consent{display:none}
+#content:focus{outline:none}
+@media(max-width:640px){.consent{left:8px;right:8px;bottom:8px;padding:16px}.consent h2{font-size:22px}.consent p:first-of-type{font-size:14px}}
+@media print{.consent{display:none!important}}
+.choice{margin:8px 0 1em}
 </style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
+<div class="consent" id="consent" role="region" aria-labelledby="consent-h" data-clarity-mask="true" hidden>
+ <h2 id="consent-h">May we count your visit?</h2>
+ <p>We’d like to see which pages hold attention and which get skipped. If you say yes, Microsoft Clarity records your clicks and scrolling, can replay your visit and notes your rough location. It never sees what you type, and you can change your mind any time. <a href="#counting">How it works</a></p>
+ <p class="btns"><button type="button" class="btn line" id="consent-yes">Yes, count me in</button><button type="button" class="btn line" id="consent-no">No thanks</button></p>
+</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="crest" viewBox="0 0 1880 1900"><path fill="currentColor" fill-rule="evenodd" d="{{CREST}}"/></symbol>
 <symbol id="mark" viewBox="0 0 1368 1368"><path fill="currentColor" fill-rule="evenodd" d="{{MARK}}"/></symbol>
@@ -324,7 +344,7 @@ dl.facts dd{margin:2px 0 0}
    <div class="card ink">
     <h2>Letters from The Lyceum</h2>
     <p>The Friday theme, new positions and early word on bigger events. We only write when there’s something we believe is worth reading.</p>
-        <form class="signup on-dark" action="https://gmail.us10.list-manage.com/subscribe/post?u=0a4a7fb293e484c3d32eb00e3&amp;id=fe9d0e7626" method="post" target="_blank" rel="noopener"><p class="sf"><label for="lf-email">Email</label><input id="lf-email" type="email" name="EMAIL" autocomplete="email" required></p><p class="sf"><label for="lf-name">First name <small>(optional)</small></label><input id="lf-name" type="text" name="FNAME" autocomplete="given-name"></p><div class="hp" aria-hidden="true"><input type="text" name="b_0a4a7fb293e484c3d32eb00e3_fe9d0e7626" tabindex="-1" value="" autocomplete="off"></div><p class="sf"><button class="btn" type="submit">Get the letters</button></p></form>
+        <form data-clarity-mask="true" class="signup on-dark" action="https://gmail.us10.list-manage.com/subscribe/post?u=0a4a7fb293e484c3d32eb00e3&amp;id=fe9d0e7626" method="post" target="_blank" rel="noopener"><p class="sf"><label for="lf-email">Email</label><input id="lf-email" type="email" name="EMAIL" autocomplete="email" required></p><p class="sf"><label for="lf-name">First name <small>(optional)</small></label><input id="lf-name" type="text" name="FNAME" autocomplete="given-name"></p><div class="hp" aria-hidden="true"><input type="text" name="b_0a4a7fb293e484c3d32eb00e3_fe9d0e7626" tabindex="-1" value="" autocomplete="off"></div><p class="sf"><button class="btn" type="submit">Get the letters</button></p></form>
     <p class="small" style="color:#d6d9ea;font-size:15px">Mailchimp sends the letters, and every one has a link to leave. Form not working? <a href="https://gmail.us10.list-manage.com/subscribe?u=0a4a7fb293e484c3d32eb00e3&amp;id=fe9d0e7626">Sign up on Mailchimp</a>.</p>
    </div>
   </div>
@@ -465,7 +485,7 @@ dl.facts dd{margin:2px 0 0}
    <p>If a button doesn’t work on your phone, try it on a computer. The calendar will then appear on your phone too, as long as both use the same account.</p>
    </details>
    <label for="calendar-feed"><b>For any other calendar app, copy this address</b></label>
-   <div class="feed"><input id="calendar-feed" type="text" value="https://calendar.google.com/calendar/ical/229ba0ed1bf26b36bbe263c659cac05f310adf3db8afbfc40ebe57132a39aa11%40group.calendar.google.com/public/basic.ics" readonly><button class="btn dark" type="button" id="calendar-copy" hidden>Copy</button></div>
+   <div class="feed"><input data-clarity-mask="true" id="calendar-feed" type="text" value="https://calendar.google.com/calendar/ical/229ba0ed1bf26b36bbe263c659cac05f310adf3db8afbfc40ebe57132a39aa11%40group.calendar.google.com/public/basic.ics" readonly><button class="btn dark" type="button" id="calendar-copy" hidden>Copy</button></div>
    <p id="calendar-said" class="note" role="status">Look in the app for “add calendar from URL” or “subscribe”.</p>
    <h2>See it month by month</h2>
    <div id="calendar-view" class="calendar-frame">
@@ -541,7 +561,7 @@ dl.facts dd{margin:2px 0 0}
  <section class="head"><div class="wrap"><h1>Letters</h1><p class="lede">The Friday theme, new positions and early word on bigger events. We only write when there’s something we believe is worth reading.</p></div></section>
  <div class="wrap body cols">
   <div class="prose">
-      <form class="signup" action="https://gmail.us10.list-manage.com/subscribe/post?u=0a4a7fb293e484c3d32eb00e3&amp;id=fe9d0e7626" method="post" target="_blank" rel="noopener"><p class="sf"><label for="ll-email">Email</label><input id="ll-email" type="email" name="EMAIL" autocomplete="email" required></p><p class="sf"><label for="ll-name">First name <small>(optional)</small></label><input id="ll-name" type="text" name="FNAME" autocomplete="given-name"></p><div class="hp" aria-hidden="true"><input type="text" name="b_0a4a7fb293e484c3d32eb00e3_fe9d0e7626" tabindex="-1" value="" autocomplete="off"></div><p class="sf"><button class="btn" type="submit">Get the letters</button></p></form>
+      <form data-clarity-mask="true" class="signup" action="https://gmail.us10.list-manage.com/subscribe/post?u=0a4a7fb293e484c3d32eb00e3&amp;id=fe9d0e7626" method="post" target="_blank" rel="noopener"><p class="sf"><label for="ll-email">Email</label><input id="ll-email" type="email" name="EMAIL" autocomplete="email" required></p><p class="sf"><label for="ll-name">First name <small>(optional)</small></label><input id="ll-name" type="text" name="FNAME" autocomplete="given-name"></p><div class="hp" aria-hidden="true"><input type="text" name="b_0a4a7fb293e484c3d32eb00e3_fe9d0e7626" tabindex="-1" value="" autocomplete="off"></div><p class="sf"><button class="btn" type="submit">Get the letters</button></p></form>
    <p class="note">Mailchimp sends the letters, and every one has a link to leave. Form not working? <a href="https://gmail.us10.list-manage.com/subscribe?u=0a4a7fb293e484c3d32eb00e3&amp;id=fe9d0e7626">Sign up on Mailchimp</a>.</p>
    <p class="big">No fixed schedule. We write when there’s a sitting to announce or something new to read.</p>
    <p>You don’t need to be a student, or anywhere near Victoria. If you leave, you’re off the list, and that’s that.</p>
@@ -618,7 +638,8 @@ dl.facts dd{margin:2px 0 0}
 <div data-page="privacy" data-title="Privacy | The Lyceum, University of Victoria" hidden>
  <section class="head v2"><div class="wrap"><h1>Privacy</h1><p class="lede">What we collect, why, and how to have it removed.</p></div></section>
  <div class="wrap body"><div class="prose">
-  <h2>This website</h2><p>The site sets no cookies and runs no analytics, so we have no idea how many people read this sentence. It loads nothing from other companies, except the calendar when you ask for it and our forms when you open them.</p>
+  <h2>This website</h2><p>The site is hosted by GitHub. When you visit, GitHub logs your internet address for security, under its own <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>. The site sets no cookies unless you say yes to Clarity. It loads nothing from other companies unless you ask: the calendar when you press to show it, our forms when you open them, and Microsoft Clarity if you say yes to it.</p>
+  <h2 id="counting">Counting visits</h2><p>We want to know which pages hold attention and which get skipped, so we can make the site better. If you say yes on the banner, we use Microsoft Clarity to find out. If you say no, Clarity never loads. Say yes, and we’ll finally know how many people read this sentence.</p><p>Clarity records where you click, how far you scroll and how the mouse moves, and can play a visit back as a recording. It notes your browser and device, and works out your rough location from your internet address. It never sees what you type: it hides every form field. It can’t see inside our forms or the calendar either, since those load from Tally and Google.</p><p>We use this to improve the site and for nothing else. We don’t use it for advertising, and we’ve told Clarity not to share it with Microsoft’s advertising.</p><p>Clarity sets two cookies on this site (_clck and _clsk) and a few on Microsoft’s own domains. Microsoft holds the data and may keep it outside Canada, under the <a href="https://www.microsoft.com/en-ca/privacy/privacystatement">Microsoft Privacy Statement</a>. Recordings are deleted after 30 days, and the rest after nine months.</p><p>Your answer is kept in your browser, not in a cookie, and we ask again after nine months. If your browser sends a Global Privacy Control signal, we take that as a no and don’t ask. You can change your mind at any time with the button below.</p><p class="choice" id="choice" hidden><span id="choice-now" aria-live="polite"></span> <button type="button" class="btn line" id="choice-change"></button></p>
   <h2>The calendar</h2><p>Our events calendar is kept with Google. If you press “Show the calendar here” on <a href="#calendar">the calendar and record page</a>, it loads from Google, which then receives your internet address and may set cookies of its own. Until you press it, nothing is loaded. If you subscribe, your calendar app fetches the events from Google. Subscribing doesn’t sign you up for the letters.</p>
   <h2>When you write to us</h2><p>We keep your message and address so that we can answer you. Our mail is held by Zoho.</p>
   <h2>Our forms</h2><p>The membership, summit and speaker forms run on Tally. When you open the page with a form, it loads from Tally, which receives your internet address. Your answers are kept with Tally and sent to us by email. We don’t publish them or sell them.</p>
@@ -627,8 +648,10 @@ dl.facts dd{margin:2px 0 0}
   <h2>Joining and registering</h2><p>When you join The Lyceum or register for an event, we use what you enter to plan the event and to reach you about it. We don’t publish it or sell it, and doing so doesn’t sign you up for the letters.</p>
   <h2>The summit form</h2><p>If you tell us you’re interested in the Nexus Summit, we use your answers to plan it, to choose who attends and to write to you about it, and for nothing else. If you want to come in person, we also ask whether you need a visa, whether you have a passport and whether you could pay for your travel. We don’t ask for passport numbers on the form. Filling in the form doesn’t sign you up for the letters.</p>
   <h2>Photographs and recordings</h2><p>Events may be photographed or recorded, and we say so when you register. If you’d rather not appear, just tell us at the door. If you’re in a picture we’ve published and want it taken down, write to us and we’ll do it.</p>
-  <h2>Your information</h2><p>To see what we hold about you, correct it or have it deleted, write to <a href="mailto:gilbert@lyceumforum.org">gilbert@lyceumforum.org</a>.</p>
-  <p class="note">Last changed on 25 December 2026.</p>
+  <h2>Outside Canada</h2><p>Google, Tally, Mailchimp, Zoho, GitHub and Microsoft may keep what they hold for us outside Canada, often in the United States. There, it may be reached by courts and authorities under that country’s laws.</p>
+  <h2>How long we keep it</h2><p>We keep messages and form answers only as long as we need them for the event or question they’re about, then delete them. The one exception is anything we used to decide about you, such as summit answers we used to choose who attends: BC law asks us to keep that for a year. You stay on the letters until you leave. Clarity’s data is deleted on the schedule above.</p>
+  <h2>Your information</h2><p>Gilbert Imoesi, the convener, is responsible for how The Lyceum handles personal information. To see what we hold about you, correct it or have it deleted, write to <a href="mailto:gilbert@lyceumforum.org">gilbert@lyceumforum.org</a>.</p>
+  <p class="note">Last changed on 26 December 2026.</p>
  </div></div>
 </div>
 
@@ -705,5 +728,55 @@ dl.facts dd{margin:2px 0 0}
   load.hidden = true;
  });
 }</script>
+<script id="consent-js">(() => {
+ // Microsoft Clarity, loaded only after a yes. The project ID comes from clarity.microsoft.com (project "Lyc Site").
+ const CLARITY_ID = 'zzb5zmijy3';
+ const HOST = 'lyceumforum.org';   // drafts and previews never load it, so they don't count as visits
+ const KEY = 'lyceum-analytics';
+ const LIFE = 274 * 864e5;         // ask again after nine months
+ const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && v.at <= Date.now() && Date.now() - v.at < LIFE ? v.answer : null; } catch { return null; } };
+ const save = (answer) => { try { localStorage.setItem(KEY, JSON.stringify({ answer, at: Date.now() })); } catch {} };
+ const gpc = navigator.globalPrivacyControl === true;
+ const load = () => {
+  if (location.hostname !== HOST || window.clarity) return;
+  window.clarity = function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+  window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+  const s = document.createElement('script'); s.async = true; s.src = 'https://www.clarity.ms/tag/' + CLARITY_ID;
+  document.head.append(s);
+ };
+ const forget = () => {
+  if (window.clarity) window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+  for (const name of ['_clck', '_clsk']) for (const d of ['', '; domain=.' + location.hostname]) document.cookie = name + '=; max-age=0; path=/' + d;
+ };
+ const box = document.getElementById('consent');
+ const now = document.getElementById('choice-now');
+ const change = document.getElementById('choice-change');
+ let current = gpc ? 'no' : read();
+ const show = () => {
+  const a = current;
+  if (now) {
+   now.textContent = gpc ? 'Your browser sends a Global Privacy Control signal, so Clarity stays off.' : a === 'yes' ? 'You said yes, so Clarity is counting your visits.' : a === 'no' ? 'You said no, so Clarity is off.' : 'You haven’t chosen yet, so Clarity is off.';
+   change.textContent = a === 'yes' ? 'Turn it off' : 'Turn it on';
+   change.hidden = gpc;
+   document.getElementById('choice').hidden = false;
+  }
+ };
+ const answer = (a) => {
+  current = a; save(a);
+  if (box.contains(document.activeElement)) { const c = document.getElementById('content'); c.tabIndex = -1; c.focus({ preventScroll: true }); }
+  box.hidden = true;
+  if (a === 'yes') load(); else if (window.clarity) { forget(); return location.reload(); } else forget();
+  show();
+ };
+ document.getElementById('consent-yes').addEventListener('click', () => answer('yes'));
+ document.getElementById('consent-no').addEventListener('click', () => answer('no'));
+ if (change) change.addEventListener('click', () => answer(current === 'yes' ? 'no' : 'yes'));
+ if (current === 'yes') load(); else if (current === null) box.hidden = false;
+ show();
+ // a page kept by Back, or open in another tab, stops counting once the answer changes
+ const recheck = () => { const r = read(); if (window.clarity && (gpc || (r === null ? current : r) !== 'yes')) location.reload(); };
+ addEventListener('pageshow', (e) => { if (e.persisted) recheck(); });
+ addEventListener('storage', (e) => { if (e.key === KEY) recheck(); });
+})();</script>
 </body>
 </html>
